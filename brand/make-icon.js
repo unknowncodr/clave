@@ -36,8 +36,9 @@ file('clave-black', 20, 'path{fill:#000}', full); file('clave-white', 20, 'path{
 file('clave-small', 16, light, tiny); file('clave-small-on-dark', 16, dark, tiny);
 
 const site = path.join(__dirname, '..', 'site');
-// a short fingerprint after each file name, so browsers never mix a new page with an old stylesheet
-const stamp = (dir, name) => name + '?v=' + require('crypto').createHash('sha1').update(fs.readFileSync(path.join(dir, name))).digest('hex').slice(0, 8);
+// a short fingerprint after each file name, so browsers never mix a new page with an old stylesheet.
+// Text is read with plain line endings, so Windows and other systems give the same fingerprint.
+const stamp = (dir, name) => name + '?v=' + require('crypto').createHash('sha1').update(/\.(png|woff2)$/.test(name) ? fs.readFileSync(path.join(dir, name)) : fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 fs.writeFileSync(path.join(site, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><style>path{fill-rule:evenodd}${light}@media(prefers-color-scheme:dark){${dark}}</style>${tiny}</svg>\n`);
 const squares = rows.flatMap((r, y) => [...r].map((c, x) => c === '.' ? '' : `<rect${c === 'L' ? ' class="lucky"' : ''} x="${(x + 2.11).toFixed(2)}" y="${(y + .11).toFixed(2)}" width=".78" height=".78" rx=".12"/>`)).join('');
 // The whole clover as one path, for the small clovers that fill up step by step.
