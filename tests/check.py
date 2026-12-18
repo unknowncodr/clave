@@ -12,6 +12,7 @@ WIDE = [(1920, 945), (1536, 730), (1366, 650), (1280, 720), (2560, 1300)]
 OTHER = [(1416, 1149), (768, 1024), (375, 812)]
 SETUP = ["event", "software", "size", "location", "world", "extras", "review"]
 PANEL = ["overview", "players", "console", "plan", "files", "backups", "settings"]
+REQUEST = ["sent", "checked", "offer", "confirmed", "preparing", "rehearsal", "ready"]
 FITS = """[document.documentElement.scrollWidth - innerWidth,
   document.documentElement.scrollHeight - innerHeight,
   (f => f ? f.scrollHeight - f.clientHeight : 0)(document.querySelector('form#f'))]"""
@@ -49,13 +50,17 @@ with sync_playwright() as pw:
             tall = p.evaluate("[...document.querySelectorAll('.screen')].filter(s => s.getBoundingClientRect().height > innerHeight + 1).map(s => s.className)")
             check(not tall, f"website parts taller than {w}x{h}: {tall}")
         picture(p, f"website-{w}", full=True)
-        for where, steps in (("setup", SETUP), ("panel", PANEL)):
+        for where, steps in (("setup", SETUP), ("panel", PANEL), ("request", REQUEST)):
             for step in steps:
                 p.goto(f"{BASE}{where}/#{step}")
+                p.reload()  # a new hash alone does not reload the page
                 p.wait_for_timeout(150)
                 x, y, inner = p.evaluate(FITS)
                 check(x <= 0, f"{where} {step} is wider than {w}x{h}")
                 check(not wide or (y <= 0 and inner <= 0), f"{where} {step} is taller than {w}x{h}")
+                if wide and where == "request":
+                    cut = p.evaluate("(s => s.scrollHeight - s.clientHeight)(document.querySelector('.stage'))")
+                    check(cut <= 0, f"request {step} needs scrolling at {w}x{h}")
                 picture(p, f"{where}-{step}-{w}")
 
     # setup: choose, get warned, and carry the choice into the panel
@@ -68,9 +73,31 @@ with sync_playwright() as pw:
     p.click("nav a[href='#location']")
     p.get_by_label("US and Canada, west").check()
     check("Los Angeles" in p.inner_text("#advice"), "the location advice is wrong")
+    p.locator("#cities .card", has_text="New York").click()
+    p.wait_for_timeout(1500)
+    check("New York" in p.inner_text(".globe-tip"), "the globe does not show the chosen place")
+    p.locator("#cities .card", has_text="Helsinki").click()
     p.click("nav a[href='#review']")
     check("Fabric, 1.21.1" in p.inner_text("#sum"), "the review does not show the software")
     check("Los Angeles" in p.inner_text("#checks"), "the review does not warn about the location")
+    p.click("#send")
+    p.wait_for_url("**/request/#sent")
+    check("Check event" in p.inner_text(".bar"), "the request page does not show the setup")
+    check("Fabric 1.21.1 can run" in p.inner_text("#checklist"), "the request check does not show the software")
+    p.goto(BASE + "request/#offer")
+    p.reload()
+    check("Price to be set" in p.inner_text("#offer"), "the offer price is not a placeholder")
+    p.click("#accept")
+    p.click("#asky")
+    p.wait_for_timeout(200)
+    check(p.url.endswith("#confirmed"), "accepting the offer does not move on")
+    p.goto(BASE + "request/#ready")
+    p.reload()
+    check(p.evaluate("document.querySelectorAll('.dots rect.in').length") == 200, "the clover is not full when the server is ready")
+    p.goto(BASE + "request/#rehearsal")
+    p.reload()
+    check(p.evaluate("document.querySelectorAll('.dots rect.lucky.in').length") == 0, "the lucky leaf fills before the server is ready")
+    p.goto(BASE + "setup/#review")
     p.click("text=See it in the draft panel")
     check("Check event" in p.inner_text(".bar"), "the panel does not show the setup")
 

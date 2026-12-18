@@ -54,13 +54,12 @@ input[type=range] { width: 100%; padding: 0; border: 0; background: none; accent
 .place .card span { grid-column: 3; align-self: center; color: var(--soft); }
 .place .small { margin-top: .6rem; }
 .place .tell { margin-top: .9rem; font-weight: 600; }
-.map > svg { display: block; width: 100%; }
-.land { fill: #c4dccd; }
-#pins g { cursor: pointer; }
-#pins rect { fill: var(--ink); }
-#pins text { font-size: 1.7px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: .5px; stroke-linejoin: round; }
-#pins .on rect { fill: var(--leaf); stroke: var(--leaf); stroke-width: .9; }
-.from { margin-top: 1rem; }
+/* the globe is the middle of the location step, with the choices around it */
+.globe { position: relative; overflow: hidden; min-width: 0; height: min(92vw, 27rem); }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.globe-tip { position: absolute; top: 0; left: 0; pointer-events: none; white-space: nowrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .85rem; box-shadow: 0 10px 28px #0b1f1524; line-height: 1.35; }
+.globe-tip b { display: block; }
+.globe-tip span { color: var(--soft); font-size: .92rem; }
 .from legend { padding: 0; font-weight: 600; margin-bottom: .5rem; }
 .from div { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
 .from label { display: flex; align-items: center; gap: .5rem; }
@@ -97,7 +96,10 @@ main section[hidden] { display: none; }
   .cards.four { grid-template-columns: repeat(4, 1fr); }
   .two { grid-template-columns: 1fr 1.3fr; gap: 3rem; }
   .two.even { grid-template-columns: 1fr 1fr; }
-  .place { grid-template-columns: 1.9fr 1fr; gap: 2.2rem; }
+  .place { grid-template-columns: 1.4fr 1fr; gap: 1.6rem 2.2rem; }
+  .globe { grid-area: 1 / 1; }
+  .choose { grid-area: 1 / 2; }
+  .from { grid-area: 2 / 1 / auto / -1; }
 }
 @media (max-width: 760px) {
   nav a small { display: none; }
@@ -105,7 +107,6 @@ main section[hidden] { display: none; }
   .field > span:first-child { flex: 1 1 12rem; }
   .cal { grid-template-columns: repeat(7, 1fr); }
   .steps { position: sticky; bottom: 0; background: #fff; padding-bottom: 1rem; z-index: 2; }
-  #pins text { font-size: 2.6px; }
 }
 
 /* Wide screens, 16:9 and near it: each step fits the window. */
@@ -127,8 +128,12 @@ main section[hidden] { display: none; }
   .cards.three { flex: 0 1 22rem; grid-auto-rows: 1fr; }
   .two, .place { flex: 1; min-height: 0; }
   .sizebox { display: flex; flex-direction: column; min-height: 0; }
-  .map { display: flex; flex-direction: column; min-height: 0; }
-  .map > svg { flex: 1; min-height: 0; }
+  .place { grid-template: minmax(0, 1fr) / 13.5rem minmax(0, 1fr) 21rem; gap: 1.6rem; margin-top: .6rem; }
+  .globe { grid-area: 1 / 2; height: auto; }
+  .choose { grid-area: 1 / 3; align-self: center; }
+  .from { grid-area: 1 / 1; align-self: center; }
+  .from legend { margin-bottom: .9rem; }
+  .from div { display: grid; gap: .6rem; }
   .place .card { padding: .65rem 1rem; }
   .place .cards { gap: .6rem; }
   .place .card b { font-size: 1.25rem; }

@@ -11,6 +11,7 @@ Clave is a planned hosting service for big Minecraft events: rent a whole machin
 | Website | `/` | Seven parts, each filling one computer screen |
 | Server setup | `/setup/` | Seven steps: event, software, size and dates, location, world, extras, review |
 | Panel | `/panel/` | Seven screens for running an event, with made-up players and data |
+| Your request | `/request/` | Seven stages from "Send the request" to a ready server: sent, checked, offer, accepted, setting up, rehearsal, ready |
 
 **There is no backend.** Nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
 
@@ -59,11 +60,13 @@ Still open: prices, support on event day, payments, who the legal seller is. See
 site/index.html, style.css     the website
 site/setup/                    the server setup; also uses panel.css
 site/panel/                    the panel
+site/request/                  from request to ready server; also uses panel.css
 site/panel.png                 picture of the panel shown on the website
 brand/make-icon.js             the icon's 200 blocks, and every generated part of the pages
 brand/icon/                    the final icon files
 brand/concepts*, round2*       earlier rounds, kept for reference
-brand/map.txt, make-map.js     the block map (Natural Earth, public domain)
+brand/map.txt, make-map.js     the block map on the website (Natural Earth, public domain)
+brand/make-globe.js            where the globe has land, into site/setup/globe-land.js (same source)
 docs/plan.md                   the service plan, costs and open decisions
 docs/name-check.md             who else uses the name Clave
 tests/check.py                 clicks through all three parts and checks that they fit
@@ -76,8 +79,10 @@ tests/check.py                 clicks through all three parts and checks that th
 - **Wide layout.** One media query is used everywhere: `(min-width: 1100px) and (min-aspect-ratio: 3/2) and (min-height: 560px)`. Inside it the root font size follows the window, so sizes are in `rem`. Website parts are at least one screen tall; the panel and setup fit the window exactly. Other windows get a normal scrolling page.
 - **Setup.** The form is the state (`read()` and `write()` in `setup.js`). It is kept in the browser's `localStorage` under `clave-setup`, and can be shared as a link (`?s=`). `checks()` holds the warnings. "See it in the draft panel" opens `/panel/?mine`, which shows that setup.
 - **Version list.** `software` in `setup.js` says which Minecraft versions each server software is ready for. It was checked on 16 December 2026 at the projects' own download pages and **does not update itself**.
+- **Globe.** The location step is built around a globe (`site/setup/globe.js`, plain canvas). Drag to turn it, hover an icon for its label, click an icon or a card to choose. The places come from `cities` and `lands` in `setup.js`. The second line of each label, "[Hosting provider and datacenter]", is a placeholder for the owner to fill in. One place is always chosen on this step, so the slow turning when nothing is chosen never shows here.
 - **Delay figures.** The location step shows the least delay that distance allows (light in fibre, there and back). It is not a measurement, and the page says so.
 - **Panel data** is invented in `panel.js`: player names, tick times, files and backups.
+- **Request.** "Send the request" in the setup saves `clave-request` in `localStorage` (the setup, when it was sent, and the customer's own messages) and opens `/request/#sent`. The stage is the `#` part of the address, so any stage can be previewed. Without a saved request the page shows a sample. Clave's messages are written per stage in `request.js`. The clover fills as the work goes on: the plain leaves by the rehearsal, the lucky leaf only when the server is ready. Price, payment, terms, reply time and support are dashed placeholders.
 
 ## Learned the hard way
 
@@ -101,7 +106,7 @@ Details and prices are in `docs/plan.md`. Check them again before relying on the
 
 Suggested, not decided. All as drafts with made-up data:
 
-1. **From request to ready server:** send the setup, see that it was received, get an offer, follow the server until it is ready. This joins the setup to the panel.
+1. ~~**From request to ready server**~~: done as a first draft on 17 December 2026 (`/request/`).
 2. **Sign-in and "My servers":** upcoming, running and finished events.
 3. **After the event:** download the world, a summary, and when files are deleted.
 4. **Clave's own view:** incoming requests, booked machines and running servers.

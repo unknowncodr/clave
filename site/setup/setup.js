@@ -52,14 +52,12 @@ for (const [k, s] of Object.entries(software)) $('#kinds .under').before(card('r
 for (const [k, [, , land]] of Object.entries(cities)) $('#cities').append(card('radio', 'city', k, k, land, el('small')));
 for (const k of Object.keys(regions)) $('#regions').append(el('label', {}, el('input', { type: 'checkbox', name: 'from', value: k }), k));
 for (const [k, [t, d]] of Object.entries(extras)) $('#addons').append(card('checkbox', 'extras', k, t, d));
-const ns = 'http://www.w3.org/2000/svg';
-for (const [k, [lat, lon]] of Object.entries(cities)) {
-  const x = (lon + 130) / 3, y = (72 - lat) / 2, g = document.createElementNS(ns, 'g'), left = lon > 0;
-  g.dataset.city = k;
-  g.innerHTML = `<rect x="${x - .9}" y="${y - .9}" width="1.8" height="1.8" rx=".25"/><text x="${left ? x - 1.5 : x + 1.5}" y="${y + .55}" text-anchor="${left ? 'end' : 'start'}">${k}</text>`;
-  g.addEventListener('click', () => { f.elements.city.value = k; update(); });
-  $('#pins').append(g);
-}
+const lands = { Helsinki: 'Helsinki, Finland', Germany: 'Falkenstein, Germany', 'New York': 'New York, USA', 'Los Angeles': 'Los Angeles, USA' };
+const globe = makeGlobe($('#globe'), Object.entries(cities).map(([id, [lat, lon]]) => ({ id, label: lands[id], note: '[Hosting provider and datacenter]', lat, lon })), id => {
+  if (f.elements.city.value !== id) { f.elements.city.value = id; update(); }
+});
+// choosing the same place again turns the globe back to it
+$('#cities').addEventListener('click', e => { if (e.target.name === 'city') globe.select(e.target.value); });
 const blocks = $$('.dots rect').sort((a, b) => a.classList.contains('lucky') - b.classList.contains('lucky') || b.y.baseVal.value - a.y.baseVal.value || a.x.baseVal.value - b.x.baseVal.value);
 
 /* state: the form is the state; this reads and writes it */
@@ -159,7 +157,7 @@ function update() {
     c.querySelector('small').textContent = far ? `At least ${least(far[1])} ms for ${far[0]}` : '';
     c.classList.toggle('best', k === b);
   });
-  $$('#pins g').forEach(g => g.classList.toggle('on', g.dataset.city === s.city));
+  if (globe.selected !== s.city) globe.select(s.city);
   $('#advice').textContent = !b ? 'Tick where your players live to get a suggestion.' : b === s.city ? `${b} is the closest of the four for the places you ticked.` : `${b} is closer overall for the places you ticked.`;
   $('#advice').className = 'tell' + (b && b !== s.city ? ' warn' : '');
   // world
@@ -212,7 +210,13 @@ let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.classLis
 const copy = (t, ok) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(ok), () => toast('The browser did not allow copying'));
 $('#copy').onclick = () => { const s = read(); copy(`${s.name || 'Server setup'}\n` + rows(s).map(([k, v]) => `${k}: ${v}`).join('\n'), 'The setup is copied'); };
 $('#link').onclick = () => copy(`${location.origin}${location.pathname}?s=${encodeURIComponent(JSON.stringify(read()))}#review`, 'The link is copied. It opens this setup');
-$('#reset').onclick = () => { f.reset(); start({ preset: 'own', ...presets.own[2] }); location.hash = 'event'; toast('Back to the start'); };
+$('#send').onclick = () => {
+  const serious = checks(read()).find(c => c[2] && c[0].includes('in the past'));
+  if (serious) { toast(serious[0]); location.hash = 'size'; return; }
+  try { localStorage.setItem('clave-request', JSON.stringify({ setup: read(), sent: Date.now(), notes: [] })); } catch { /* private window: the request page shows a sample */ }
+  location.href = '../request/#sent';
+};
+$('#reset').onclick =() => { f.reset(); start({ preset: 'own', ...presets.own[2] }); location.hash = 'event'; toast('Back to the start'); };
 
 function start(s) { f.elements.software.value = 'Paper'; f.elements.city.value = 'Helsinki'; versions(); write(s); update(); }
 let saved = null;

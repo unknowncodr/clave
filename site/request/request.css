@@ -1,0 +1,77 @@
+/* From request to ready server. Builds on ../panel/panel.css. */
+.button { display: inline-flex; align-items: center; font-weight: 600; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 8px; padding: .45rem .95rem; min-height: 42px; }
+.button:hover { background: var(--mist); }
+.button.main { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.button.main:hover { background: var(--forest); }
+.bar > p { margin: 0; }
+
+/* the stages on the left */
+nav a { line-height: 1.3; }
+nav a small { display: block; font-size: .92rem; font-weight: 400; min-height: 1.2em; }
+nav a.done::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .5em; background: var(--mint); vertical-align: .1em; }
+nav a.later { color: #ffffffb3; }
+
+/* the clover */
+.dots .in { cursor: default; }
+.dots .in:hover { fill: var(--leaf); }
+.dots .in.lucky:hover { fill: var(--light); }
+#fillnote { min-height: 3em; }
+
+/* the stage in the middle */
+.flow { display: grid; gap: 32px; }
+.stage h2 { font-size: 1.6rem; letter-spacing: -.02em; }
+.lead { margin-top: .5rem; color: var(--soft); max-width: 40rem; }
+.stage p { margin-top: .9rem; }
+.act { display: flex; flex-wrap: wrap; gap: .6rem; padding-top: .6rem; }
+.next { list-style: none; padding: 0; margin: 1.2rem 0 .4rem; counter-reset: n; }
+.next li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 1fr; padding: .7rem 0; border-top: 1px solid var(--line); }
+.next li::before { content: counter(n); grid-row: span 2; width: 1.6rem; height: 1.6rem; border-radius: 5px; background: var(--leaf); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .95rem; }
+.next span { color: var(--soft); }
+.list { list-style: none; padding: 0; margin: 1rem 0 .4rem; }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+.list small { flex: none; font-size: .95rem; font-weight: 600; border-radius: 6px; padding: .05em .55em; background: #e3ece6; color: var(--soft); }
+.list .ok small { background: #cfeadb; color: var(--forest); }
+.list .q span { font-weight: 600; }
+.list .q small { background: #f7e6cc; color: var(--amber); }
+.tasks li { color: var(--soft); }
+.tasks .ok, .tasks .now { color: var(--ink); }
+.tasks .now small { background: #f7e6cc; color: var(--amber); }
+.rows { margin-top: 1rem; }
+.rows div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.rows dt { color: var(--soft); }
+.rows dd { overflow-wrap: anywhere; }
+.checks { margin-top: 1rem; }
+
+/* what you asked for, and messages */
+.side { display: grid; gap: 32px; align-content: start; min-width: 0; }
+.side .head { margin-bottom: 0; }
+.side .head a { color: var(--forest); font-weight: 600; text-underline-offset: .2em; }
+.tight { margin-top: .5rem; }
+.tight div { grid-template-columns: 5.5rem 1fr; gap: .8rem; padding: .4rem 0; }
+#msgs { list-style: none; padding: 0; margin: .6rem 0 .8rem; display: grid; gap: .55rem; max-height: 22rem; overflow: auto; align-content: start; }
+#msgs li { padding: .55rem .8rem; border-radius: 10px; background: var(--mist); }
+#msgs b { display: block; font-size: .95rem; }
+#msgs .me { background: #fff; border: 1.5px solid var(--line); margin-left: 2rem; }
+#msgs .note { background: none; padding: 0 .2rem; color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 999px) { .stage { order: -1; } .dots { max-height: 300px; } }
+@media (min-width: 1000px) {
+  .flow { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); }
+  .crowd { grid-row: span 2; }
+  .side { grid-column: 2; grid-row: auto; }
+}
+
+/* Wide screens, 16:9 and near it: the whole page fits the window, and only the messages scroll. */
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (min-height: 560px) {
+  .flow { flex: 1; min-height: 0; gap: 2.4vw; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); }
+  .crowd { grid-row: auto; align-self: stretch; display: flex; flex-direction: column; min-height: 0; padding: 1.3rem 1.5rem; }
+  .stage { min-height: 0; overflow: auto; padding: 3px; }
+  .stage h2 { font-size: 2.1rem; }
+  .crowd { grid-column: 1; grid-row: 1; }
+  .stage { grid-column: 2; grid-row: 1; }
+  .side { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 1.6rem; min-height: 0; }
+  .talk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #msgs { flex: 1; min-height: 0; max-height: none; }
+  .list li, .rows div { padding-block: .42rem; }
+  .stage .rows div { grid-template-columns: 7.5rem 1fr; }
+}

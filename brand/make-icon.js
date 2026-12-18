@@ -74,7 +74,7 @@ const art = {
 };
 const draw = r => r.flatMap((row, y) => [...row].map((c, x) => c === '.' ? '' : `<rect class="${c}" x="${(x + .11).toFixed(2)}" y="${(y + .11).toFixed(2)}" width=".78" height=".78" rx=".12"/>`)).join('');
 const map = fs.readFileSync(path.join(__dirname, 'map.txt'), 'utf8').trim().split('\n').flatMap((r, y) => [...r].map((c, x) => c === 'o' ? `M${(x + .11).toFixed(2)} ${(y + .11).toFixed(2)}h.78v.78h-.78z` : '')).join('');
-for (const page of ['index.html', 'panel/index.html', 'setup/index.html']) {
+for (const page of ['index.html', 'panel/index.html', 'setup/index.html', 'request/index.html']) {
   const f = path.join(site, page);
   if (!fs.existsSync(f)) continue;
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8')
