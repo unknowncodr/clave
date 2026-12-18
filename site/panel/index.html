@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clave panel</title>
+<link rel="icon" href="../favicon.svg?v=9a9aaae1" type="image/svg+xml">
+<link rel="stylesheet" href="panel.css?v=501796ba">
+</head>
+<body>
+<aside>
+  <a class="brand" href="../" aria-label="Clave, back to the website"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg>clave</a>
+  <nav aria-label="Panel">
+    <a href="#overview">Overview</a><a href="#players">Players</a><a href="#console">Console</a><a href="#plan">Event plan</a><a href="#files">Files</a><a href="#backups">Backups</a><a href="#settings">Settings</a>
+  </nav>
+  <p class="note">Draft panel with made-up data. No server is connected, and buttons only change this page.</p>
+</aside>
+<main>
+  <header class="bar">
+    <div>
+      <h1 id="ename">Sample event</h1>
+      <p><span id="state" class="state" role="status"></span> <span class="ph">Server address</span> <span id="what" class="muted">Fabric, 1.21.1, Helsinki</span></p>
+    </div>
+    <div class="power">
+      <button id="start">Start</button><button id="restart">Restart</button><button id="stop" class="danger">Stop</button>
+    </div>
+  </header>
+
+  <section id="overview" data-title="Overview">
+    <div class="over">
+      <div class="crowd">
+        <h2>Who is in</h2>
+        <p class="big"><b id="count">0</b> of <span class="cap">200</span> players</p>
+        <svg class="dots" viewBox="1 0 18 20" role="img" aria-label="The Clave clover, filled in with one block for each player"><!--dots--><rect x="4.11" y="0.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="0.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="0.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="0.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="0.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="0.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="0.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="0.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="0.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="0.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="1.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="1.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="2.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="17.11" y="2.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="3.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="17.11" y="3.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="4.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="4.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="4.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="4.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="4.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="4.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="4.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="4.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="4.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="17.11" y="4.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="5.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="5.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="5.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="5.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="5.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="5.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="5.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="17.11" y="5.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="6.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="6.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="6.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="9.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="16.11" y="6.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="17.11" y="6.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="7.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="8.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="9.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="7.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="7.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="8.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="8.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="9.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="12.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="13.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="14.11" y="8.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="15.11" y="8.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="9.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="9.11" y="9.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="10.11" y="9.11" width=".78" height=".78" rx=".12"/><rect class="lucky" x="11.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="17.11" y="9.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="17.11" y="10.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="17.11" y="11.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="11.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="17.11" y="12.11" width=".78" height=".78" rx=".12"/><rect x="2.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="8.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="11.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="17.11" y="13.11" width=".78" height=".78" rx=".12"/><rect x="3.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="16.11" y="14.11" width=".78" height=".78" rx=".12"/><rect x="4.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="5.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="6.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="7.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="14.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="15.11" y="15.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="16.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="16.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="17.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="17.11" width=".78" height=".78" rx=".12"/><rect x="11.11" y="17.11" width=".78" height=".78" rx=".12"/><rect x="9.11" y="18.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="18.11" width=".78" height=".78" rx=".12"/><rect x="11.11" y="18.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="18.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="18.11" width=".78" height=".78" rx=".12"/><rect x="10.11" y="19.11" width=".78" height=".78" rx=".12"/><rect x="11.11" y="19.11" width=".78" height=".78" rx=".12"/><rect x="12.11" y="19.11" width=".78" height=".78" rx=".12"/><rect x="13.11" y="19.11" width=".78" height=".78" rx=".12"/><!--/dots--></svg>
+        <p id="who" class="muted">Each block is a place. It fills when a player joins.</p>
+        <p id="queue"></p>
+      </div>
+      <div class="events">
+        <div>
+          <h2>Right now</h2>
+          <ul id="attention"></ul>
+        </div>
+        <div class="latest">
+          <h2>Latest</h2>
+          <ul id="latest"></ul>
+          <a href="#console">Open the console</a>
+        </div>
+      </div>
+      <div class="side">
+        <figure class="tick">
+          <figcaption><h2>Time per tick</h2><p class="muted"><b id="ms"></b> Above 50 ms the game slows down. Sample data, last two minutes.</p></figcaption>
+          <div id="chart" tabindex="0" role="group" aria-label="Time per tick chart. Use the left and right arrow keys to read values."></div>
+          <details><summary>Show as a table</summary><div class="scroll short"><table><thead><tr><th>When</th><th class="n">Time per tick</th></tr></thead><tbody id="ticktable"></tbody></table></div></details>
+        </figure>
+        <dl class="load">
+          <div><dt>Memory</dt><dd><span class="meter" aria-hidden="true"><i id="mem"></i></span><span id="memt"></span></dd></div>
+          <div><dt>Busiest core</dt><dd><span class="meter" aria-hidden="true"><i id="cpu"></i></span><span id="cput"></span></dd></div>
+          <div><dt>Disk</dt><dd><span class="meter" aria-hidden="true"><i style="width:12%"></i></span><span>212 of 1,800 GB</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="players" data-title="Players">
+    <div class="head"><h2>Players</h2><label class="search">Find a player <input id="find" type="search" autocomplete="off" placeholder="player_017"></label></div>
+    <p class="muted" id="found"></p>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Team</th><th class="n">Ping</th><th class="n">Here for</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="list"></tbody></table></div>
+  </section>
+
+  <section id="console" data-title="Console">
+    <h2>Console</h2>
+    <div id="log" class="log" role="log" tabindex="0" aria-label="Server log"></div>
+    <form id="cmd"><label class="sr" for="line">Command</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command, or help"><button>Send</button></form>
+  </section>
+
+  <section id="plan" data-title="Event plan">
+    <div class="head"><h2>Event plan</h2><button id="next" class="main"></button></div>
+    <ol id="phases"></ol>
+    <div class="pair"><div><h3>Before doors open</h3>
+    <div id="checks" class="checks"></div></div>
+    <div><h3>Message to everyone</h3>
+    <form id="say" class="row"><label class="sr" for="msg">Message</label><input id="msg" autocomplete="off" placeholder="The opening starts in five minutes"><button>Send to all</button></form></div></div>
+  </section>
+
+  <section id="files" data-title="Files">
+    <div class="head"><h2>Files</h2><button data-soon="Uploading">Upload</button></div>
+    <p class="crumb" id="crumb"></p>
+    <div class="pair"><div class="scroll"><table><thead><tr><th>Name</th><th class="n">Size</th><th>Changed</th></tr></thead><tbody id="tree"></tbody></table></div>
+    <form id="editor" hidden><label for="text" id="edname"></label><textarea id="text" rows="10" spellcheck="false"></textarea><p><button class="main">Save file</button> <button type="button" id="close">Close</button></p></form><p class="hint">Pick a text file to edit it here.</p></div>
+  </section>
+
+  <section id="backups" data-title="Backups">
+    <div class="head"><h2>Backups</h2><button id="backup" class="main">Back up now</button></div>
+    <p class="muted lift">How often, how many and where they are kept: <span class="ph">to be decided</span></p>
+    <div class="scroll"><table><thead><tr><th>Made</th><th>Why</th><th class="n">Size</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="saves"></tbody></table></div>
+  </section>
+
+  <section id="settings" data-title="Settings">
+    <h2>Settings</h2>
+    <p class="muted lift" id="made">Software, version and city are chosen in the <a href="../setup/">server setup</a>.</p>
+    <div class="pair"><form id="set">
+      <label class="field"><span>Player limit<small>The queue starts when this is reached.</small></span><input id="cap" type="number" min="10" max="200" step="10" value="200" required></label>
+      <label class="field"><span>Joins per minute<small>Spreads out the rush when doors open.</small></span><input id="rate" type="number" min="10" max="200" step="10" value="60" required></label>
+      <label class="field"><span>Invited players only<small>Others can't join, even when there is room.</small></span><input id="invite" type="checkbox" checked></label>
+      <p><button class="main">Save settings</button></p>
+    </form>
+    <div><h3>People who can use this panel</h3>
+    <div class="scroll"><table><thead><tr><th>Who</th><th>Can do</th></tr></thead><tbody>
+      <tr><td>Organiser</td><td>Everything</td></tr><tr><td>Moderator</td><td>Players, console and messages</td></tr><tr><td>Viewer</td><td>Look, but change nothing</td></tr></tbody></table></div>
+    <p class="drop"><span class="ph">Accounts and invitations to be designed</span></p></div></div>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><p class="end"><button value="no" autofocus>Cancel</button> <button value="yes" id="asky" class="danger"></button></p></form></dialog>
+<div id="toast" role="status"></div>
+<script src="panel.js?v=e6fd0f6c"></script>
+</body>
+</html>

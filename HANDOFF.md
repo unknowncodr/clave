@@ -1,0 +1,115 @@
+# Clave: handoff
+
+Written 17 December 2026, updated 19 December for the next person, and their Claude, to carry on from. It covers the whole first stretch of work. "The owner" is the person who started Clave; a Claude session wrote the code and they reviewed it with screenshots.
+
+## In short
+
+Clave is a planned hosting service for big Minecraft events: rent a whole machine for a few days, with rehearsal, instead of by the month. So far there is an icon, a visual identity and three connected drafts:
+
+| Page | Address when running | What it is |
+|---|---|---|
+| Website | `/` | Seven parts, each filling one computer screen |
+| Server setup | `/setup/` | Seven steps: event, software, size and dates, location, world, extras, review |
+| Panel | `/panel/` | Seven screens for running an event, with made-up players and data |
+
+**There is no backend.** Nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
+
+## Start
+
+1. Needs Python 3 and Node. The website itself needs nothing installed.
+2. `python serve.py` (or `python3`), then open http://127.0.0.1:8790
+3. Optional, for the checks: `pip install playwright`, then `playwright install chromium`, then `python tests/check.py` while the site is running.
+
+**Working together.** The code is at https://github.com/unknowncodr/clave. Clone it, work on a branch or straight on `main`, and pull before you start. Every push to `main` publishes `site/` to https://clave.nomyi.se within a minute or two (`.github/workflows/pages.yml`), so check before you push.
+
+## Decisions by the owner
+
+In the order they came. Treat these as settled.
+
+1. **Name and theme:** "Its name will be clave and the icon is a play on a clover with some kind of empty space C. The theme is green."
+2. **Icon:** liked round one's number 4 (pixel blocks) and 2 (one lighter leaf), and the 200 squares in the hero. From the second round they chose number 7, the one with a stem, and asked for it to look "more complete and thought through". After the redraw they moved one stem block by hand "so its perfect". **The icon is final.** Don't redraw it.
+3. **16:9:** the whole site should use the wide format on computers.
+4. **Events first.** Monthly servers come later, and the site shows them tagged "Later".
+5. **Minecraft only** (Java Edition).
+6. **Custom server setup** where the customer picks the software, "like fabric, paper, folia, forge", and the location, "and expand from there".
+7. **Locations:** Helsinki first. Then Germany ("anywhere in germany really"), New York and Los Angeles.
+8. **Interface only for now.**
+
+Still open: prices, support on event day, payments, who the legal seller is. See the table at the end of `docs/plan.md`.
+
+## How the owner likes to work
+
+- They look at the result and send screenshots. Show pictures of what changed.
+- Several clearly different options for visual choices, then refine the chosen one.
+- Plain words, and a clear recommendation.
+- Generous follow-through: "expand from there" meant a complete flow, not two dropdowns.
+
+## The look
+
+- **Everything is built from blocks.** The logo is exactly 200 blocks (186 in the clover, 14 in the stem), one per player at a big event. The same blocks fill up as players join in the panel, show the player count in the setup, and draw the calendar, the map and the small pictures. Keep new pictures in this language.
+- **Lucky leaf:** the top right leaf is lighter and runs into the empty C. It fills last.
+- **Colours:** Ink `#0B1F15`, Forest `#0E6B3D`, Leaf `#12804A`, lucky leaf `#4CC27F`, Bright `#3DDC84`, Mint `#B6F5CF`, Mist `#EAF5EE`, Soft `#4A6055`. Contrast figures are in `brand/README.md`. Amber `#8A5200` for warnings and red `#B3261E` for destructive buttons.
+- **Type:** Familjen Grotesk, hosted in `site/fonts/` (Open Font License).
+- **Small sizes:** under 40 px, use the icon without its stem (`brand/icon/clave-small.svg`).
+- **Copy:** short and plain. Say what is planned, not what sounds good.
+
+## Where things are
+
+```
+site/index.html, style.css     the website
+site/setup/                    the server setup; also uses panel.css
+site/panel/                    the panel
+site/panel.png                 picture of the panel shown on the website
+brand/make-icon.js             the icon's 200 blocks, and every generated part of the pages
+brand/icon/                    the final icon files
+brand/concepts*, round2*       earlier rounds, kept for reference
+brand/map.txt, make-map.js     the block map (Natural Earth, public domain)
+docs/plan.md                   the service plan, costs and open decisions
+docs/name-check.md             who else uses the name Clave
+tests/check.py                 clicks through all three parts and checks that they fit
+.github/workflows/pages.yml    publishes site/ to GitHub Pages on every push to main
+```
+
+## How it works
+
+- **Generated parts.** `brand/make-icon.js` writes between comment markers in the pages: `<!--dots-->`, `<!--map-->`, `<!--path-->` and `<!--art:name-->`. Change them in the script, not in the HTML. It also puts a fingerprint after each file name, such as `style.css?v=1a2b3c4d`.
+- **Wide layout.** One media query is used everywhere: `(min-width: 1100px) and (min-aspect-ratio: 3/2) and (min-height: 560px)`. Inside it the root font size follows the window, so sizes are in `rem`. Website parts are at least one screen tall; the panel and setup fit the window exactly. Other windows get a normal scrolling page.
+- **Setup.** The form is the state (`read()` and `write()` in `setup.js`). It is kept in the browser's `localStorage` under `clave-setup`, and can be shared as a link (`?s=`). `checks()` holds the warnings. "See it in the draft panel" opens `/panel/?mine`, which shows that setup.
+- **Version list.** `software` in `setup.js` says which Minecraft versions each server software is ready for. It was checked on 16 December 2026 at the projects' own download pages and **does not update itself**.
+- **Delay figures.** The location step shows the least delay that distance allows (light in fibre, there and back). It is not a measurement, and the page says so.
+- **Panel data** is invented in `panel.js`: player names, tick times, files and backups.
+
+## Learned the hard way
+
+- **Give popups a background colour.** The panel's `dialog` had none and came out black behind dark text.
+- **Old stylesheets.** A plain Python web server let the browser mix a new page with an old stylesheet, so new pictures turned black. `serve.py` and the fingerprints fix that. Use `serve.py`, not `python -m http.server`.
+- **Small laptops** (1366 x 650) are where a part first gets too tall.
+- **Small lobes look like a gear.** Several icon drafts failed on that.
+
+## Facts found, with dates
+
+Details and prices are in `docs/plan.md`. Check them again before relying on them.
+
+- Hetzner rents the AX102 (Ryzen 9 7950X3D, 128 GB) by the hour in Helsinki and Falkenstein, with no minimum term: €0.4150 an hour plus €129 setup, without VAT (16 December 2026). The setup fee is most of the cost of a short rental.
+- No host was found with an AMD X3D chip in New York or Los Angeles for a few days at a time.
+- A Minecraft server does most of its work on one thread, so fast cores with a large cache matter most. Folia is the exception: its makers advise at least 16 real cores, and it only loads plugins marked for it.
+- In the owner's own test, a modded 1.21.1 server with 200 **simulated** players averaged about 27 to 34 ms a tick on a Ryzen 7 7800X3D (the limit is 50). That is not a promise to customers, and the AX102 is untested.
+- No hosting company called Clave turned up, but a hospitality software company, a software studio and a crypto wallet use the name. No trademark register was searched.
+- Mojang's usage guidelines could not be opened automatically. Someone must read them before anything is sold.
+
+## What could come next
+
+Suggested, not decided. All as drafts with made-up data:
+
+1. **From request to ready server:** send the setup, see that it was received, get an offer, follow the server until it is ready. This joins the setup to the panel.
+2. **Sign-in and "My servers":** upcoming, running and finished events.
+3. **After the event:** download the world, a summary, and when files are deleted.
+4. **Clave's own view:** incoming requests, booked machines and running servers.
+5. **Small pages:** help, status, terms and privacy as marked placeholders.
+
+## Limits that still apply
+
+- Don't publish, deploy, buy or register anything without the owner's clear yes.
+- No invented testimonials, statistics, guarantees or prices.
+- Keep the line "Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft."
+- Don't put anyone's real name or private email in the files.
