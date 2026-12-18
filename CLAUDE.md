@@ -10,3 +10,4 @@ A planned hosting service for big Minecraft events. Read `HANDOFF.md` before the
 - Placeholders are marked with a dashed box (`class="ph"`). Never invent prices, customers, reviews, uptime or player counts.
 - **Pushing to `main` publishes the site** at https://clave.nomyi.se. Run the checks first, and ask before pushing.
 - Never buy or register anything without a clear yes.
+- Commits in this repository have no "Co-Authored-By" or other AI credit lines.
