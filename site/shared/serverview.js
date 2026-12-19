@@ -9,7 +9,9 @@
   const GAMEMODES = ['Survival', 'Creative', 'Adventure', 'Spectator'];
   const dim = d => ({ 'minecraft:overworld': 'Overworld', 'minecraft:the_nether': 'Nether', 'minecraft:the_end': 'End' })[d] || String(d || '').replace(/^minecraft:/, '');
   const pos = p => (Array.isArray(p) ? p.map(n => Math.round(n)).join(', ') : 'Unknown');
-  const head = name => { const i = el('img', { className: 'head', alt: '', width: 20, height: 20, loading: 'lazy' }); i.src = `https://api.mcheads.org/head/${encodeURIComponent(name)}/20`; i.onerror = () => { i.style.visibility = 'hidden'; }; return i; };
+  // the flat face (not the 3D head, which sits off-centre); Steve's face for names with no skin
+  const STEVE = 'https://mc-heads.net/avatar/MHF_Steve/32';
+  const head = name => { const i = el('img', { className: 'head', alt: '', width: 20, height: 20, loading: 'lazy' }); i.src = `https://mc-heads.net/avatar/${encodeURIComponent(name)}/32`; i.onerror = () => { i.onerror = () => { i.style.visibility = 'hidden'; }; i.src = STEVE; }; return i; };
   const icon = (s, st) => { const src = (st && st.icon) || s.icon; return src ? el('img', { className: 'sicon', src, alt: '' }) : el('span', { className: 'sicon none', textContent: (s.name[0] || '?').toUpperCase() }); };
   const QUICK = [['Who is on', 'list'], ['Save the world', 'save-all'], ['Make it day', 'time set day'], ['Clear weather', 'weather clear']];
 

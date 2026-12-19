@@ -52,7 +52,9 @@
         // tell "wrong token" from "can't reach it": the agent's /status answers without a token
         let reachable = false;
         try { await fetch(new URL('/status', this.url), { mode: 'no-cors', cache: 'no-store' }); reachable = true; } catch { /* not reachable */ }
-        this.setState('refused', reachable ? 'The agent answered but did not accept the token.' : 'Could not reach the agent at that address. Is it running, and is the tunnel up?');
+        const local = /^(localhost|127\.|\[::1\]|10\.|192\.168\.)/.test(new URL(this.url).hostname) && location.protocol === 'https:';
+        this.setState('refused', local ? 'Your browser blocks this website from reaching your own computer directly. Use the tunnel address, or allow local network access for this site in the browser.'
+          : reachable ? 'Something answered at that address, but the connection was refused. Check the key, and that the tunnel leads to the agent.' : 'Could not reach the agent at that address. Is it running, and is the tunnel up?');
       };
     }
     send(msg) { if (this.ws && this.ws.readyState === 1) { this.ws.send(JSON.stringify(msg)); return true; } return false; }

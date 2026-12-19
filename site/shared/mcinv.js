@@ -186,7 +186,7 @@
     kids.push(slot(77, 62, m.get(-106) || m.get(150), 'shield'));
     kids.push(text(97, 8, 'Crafting'));
     [[98, 18], [116, 18], [98, 36], [116, 36]].forEach(([x, y]) => kids.push(slot(x, y)));
-    const arrow = mk('span', 'mc-arrow'); arrow.style.cssText = at(134, 28); kids.push(arrow);
+    const arrow = mk('span', 'mc-arrow'); arrow.style.cssText = at(135, 29); kids.push(arrow);
     kids.push(slot(154, 28));
     kids.push(...playerRows(d.inventory, 84, 142));
     const s = screen(176, 166, kids); s.dataset.model = '1'; return s;
@@ -299,7 +299,9 @@
 
   function mount(host, data, view = 'inventory', opts = {}) {
     currentVersion = pickVersion(opts.version);
-    if (!tip.isConnected) document.body.append(tip);
+    // inside the open dialog if there is one: a modal dialog is drawn above everything outside it
+    const layer = host.closest('dialog') || document.body;
+    if (tip.parentNode !== layer) layer.append(tip);
     const root = mk('div', 'mcs'), over = mk('div', 'mc-over'); over.hidden = true; over.setAttribute('role', 'dialog'); over.setAttribute('aria-modal', 'true');
     let model = null, stack = [], u = 2;
     const fit = () => { u = fitScale(host.clientWidth || 360); root.style.setProperty('--u', u + 'px'); over.style.setProperty('--u', u + 'px'); model?.resize(); };
@@ -335,7 +337,7 @@
       el.addEventListener('pointerleave', () => { if (!pinned) hideTip(); });
     }
     const ro = new ResizeObserver(fit); ro.observe(host);
-    document.body.append(over); host.replaceChildren(root); fit(); draw();
+    layer.append(over); host.replaceChildren(root); fit(); draw();
     return { dispose() { ro.disconnect(); hideTip(); model?.dispose(); over.remove(); root.remove(); }, setView(v) { view = v; hideTip(); draw(); } };
   }
   addEventListener('scroll', () => { if (!pinned) hideTip(); }, true);
