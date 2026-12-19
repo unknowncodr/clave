@@ -13,6 +13,9 @@ OTHER = [(1416, 1149), (768, 1024), (375, 812)]
 SETUP = ["event", "software", "size", "location", "world", "extras", "review"]
 PANEL = ["overview", "players", "console", "plan", "files", "backups", "settings"]
 REQUEST = ["sent", "checked", "offer", "confirmed", "preparing", "rehearsal", "ready"]
+REPORT = ["summary", "players", "speed", "files", "feedback"]
+ACCOUNT = ["events", "team", "account"]
+PLAIN = ["help/", "status/", "no-such-page/"]
 FITS = """[document.documentElement.scrollWidth - innerWidth,
   document.documentElement.scrollHeight - innerHeight,
   (f => f ? f.scrollHeight - f.clientHeight : 0)(document.querySelector('form#f'))]"""
@@ -32,7 +35,7 @@ with sync_playwright() as pw:
     def page(w, h):
         p = browser.new_context(viewport={"width": w, "height": h}).new_page()
         p.on("pageerror", lambda e: problems.append(f"script error: {e}"))
-        p.on("response", lambda r: r.status >= 400 and problems.append(f"{r.status}: {r.url}"))
+        p.on("response", lambda r: r.status >= 400 and "no-such-page" not in r.url and problems.append(f"{r.status}: {r.url}"))
         return p
 
     def picture(p, name, full=False):
@@ -50,7 +53,13 @@ with sync_playwright() as pw:
             tall = p.evaluate("[...document.querySelectorAll('.screen')].filter(s => s.getBoundingClientRect().height > innerHeight + 1).map(s => s.className)")
             check(not tall, f"website parts taller than {w}x{h}: {tall}")
         picture(p, f"website-{w}", full=True)
-        for where, steps in (("setup", SETUP), ("panel", PANEL), ("request", REQUEST)):
+        p.evaluate("localStorage.setItem('clave-user', JSON.stringify({email: 'check@example.com'}))")
+        for page_ in PLAIN:
+            p.goto(BASE + page_)
+            p.wait_for_timeout(150)
+            check(p.evaluate(FITS)[0] <= 0, f"{page_} is wider than {w}x{h}")
+            picture(p, f"{page_.strip('/')}-{w}", full=True)
+        for where, steps in (("setup", SETUP), ("panel", PANEL), ("request", REQUEST), ("report", REPORT), ("account", ACCOUNT)):
             for step in steps:
                 p.goto(f"{BASE}{where}/#{step}")
                 p.reload()  # a new hash alone does not reload the page
@@ -100,6 +109,45 @@ with sync_playwright() as pw:
     p.goto(BASE + "setup/#review")
     p.click("text=See it in the draft panel")
     check("Check event" in p.inner_text(".bar"), "the panel does not show the setup")
+
+    # your events: sign in, see the events, add someone to the team, sign out
+    p.evaluate("localStorage.removeItem('clave-user')")
+    p.goto(BASE + "account/")
+    check(p.is_visible("#signin"), "the sign-in does not show when signed out")
+    p.fill("#email", "check@example.com")
+    p.click("text=Send me a link")
+    check(p.locator("#list .event").count() >= 3, "Your events lists too few events")
+    check("Check event" in p.inner_text("#list"), "Your events does not show the request just sent")
+    p.click("[data-show=done]")
+    check(p.locator("#list .event").count() == 1, "the Finished filter does not work")
+    p.click("aside nav a[href='#team']")
+    p.fill("#iname", "new@example.com")
+    p.click("text=Add to the team")
+    check("new@example.com" in p.inner_text("#people"), "adding to the team does not work")
+
+    # report: charts draw, and feedback needs a rating
+    p.goto(BASE + "report/#players")
+    p.reload()
+    p.wait_for_timeout(200)
+    check(p.locator("#pchart path").count() == 1, "the players chart is not drawn")
+    p.goto(BASE + "report/#feedback")
+    p.reload()
+    p.click("text=Send feedback")
+    check("Pick from 1 to 5" in p.inner_text("#toast"), "feedback without a rating is not stopped")
+
+    # help: the search finds answers
+    p.goto(BASE + "help/")
+    p.fill("#find", "folia")
+    check(p.locator("#groups details:not([hidden])").count() >= 2, "the help search finds nothing for Folia")
+    p.goto(BASE + "no-such-page/")
+    check("wandered off" in p.inner_text("h1"), "the page-not-found page does not show")
+
+    # panel: planned messages
+    p.goto(BASE + "panel/#plan")
+    p.reload()
+    p.fill("#ptext", "Check message")
+    p.click("text=Plan it")
+    check("Check message" in p.inner_text("#planned"), "planning a message does not work")
 
     # panel: popups can be read, and stopping works
     p.click("#stop")

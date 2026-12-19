@@ -1,0 +1,26 @@
+/* Shared by the newer app pages (Your events, report). Builds on ../panel/panel.css. */
+.defs { position: absolute; }
+h1 { font-size: 2rem; letter-spacing: -.03em; }
+.lead { margin-top: .4rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 8px; padding: .45rem .95rem; min-height: 42px; background: #fff; }
+.button:hover { background: var(--mist); }
+.button.main { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.button.main:hover { background: var(--forest); }
+.tag { display: inline-block; font-size: .9rem; font-weight: 600; line-height: 1.4; border-radius: 6px; padding: .05em .5em; background: #d5e8dc; color: var(--forest); white-space: nowrap; }
+.tag.wait { background: #f6e7cf; color: var(--amber); }
+.tag.off { background: #e3e9e5; color: var(--soft); }
+.tag.sample { background: none; border: 1.5px dashed currentColor; color: var(--soft); }
+.mini { display: block; width: 100%; height: 100%; }
+.mini .empty { fill: #d3e6da; }
+.mini .full { fill: var(--leaf); }
+.mini.done .full { fill: var(--ink); }
+.mini.light .empty { fill: #2d8258; }
+.mini.light .full { fill: #fff; }
+.chart { position: relative; height: 220px; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; }
+.chart text { font-size: 14px; fill: var(--soft); }
+.chart .tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: #fff; border-radius: 6px; padding: .2rem .55rem; font-size: .95rem; white-space: nowrap; transform: translateX(-50%); }
+.rows { list-style: none; padding: 0; margin: .4rem 0 0; }
+.rows li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+.stack > * + * { margin-top: 1.6rem; }
+.legal { color: var(--soft); font-size: .9rem; margin-top: 1rem; }

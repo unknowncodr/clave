@@ -6,11 +6,12 @@
 <meta name="robots" content="noindex">
 <title>Clave panel</title>
 <link rel="icon" href="../favicon.svg?v=9a9aaae1" type="image/svg+xml">
-<link rel="stylesheet" href="panel.css?v=501796ba">
+<link rel="stylesheet" href="panel.css?v=953adc9b">
 </head>
 <body>
 <aside>
   <a class="brand" href="../" aria-label="Clave, back to the website"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg>clave</a>
+  <a class="back" href="../account/">Your events</a>
   <nav aria-label="Panel">
     <a href="#overview">Overview</a><a href="#players">Players</a><a href="#console">Console</a><a href="#plan">Event plan</a><a href="#files">Files</a><a href="#backups">Backups</a><a href="#settings">Settings</a>
   </nav>
@@ -80,7 +81,10 @@
     <div class="pair"><div><h3>Before doors open</h3>
     <div id="checks" class="checks"></div></div>
     <div><h3>Message to everyone</h3>
-    <form id="say" class="row"><label class="sr" for="msg">Message</label><input id="msg" autocomplete="off" placeholder="The opening starts in five minutes"><button>Send to all</button></form></div></div>
+    <form id="say" class="row"><label class="sr" for="msg">Message</label><input id="msg" autocomplete="off" placeholder="The opening starts in five minutes"><button>Send to all</button></form>
+    <h3>Planned messages</h3>
+    <ul id="planned" class="planned"></ul>
+    <form id="plan-msg" class="row"><label class="sr" for="ptime">Time</label><input id="ptime" type="time" required value="20:00"><label class="sr" for="ptext">Message</label><input id="ptext" required placeholder="Doors close in ten minutes" autocomplete="off"><button>Plan it</button></form></div></div>
   </section>
 
   <section id="files" data-title="Files">
@@ -113,6 +117,6 @@
 </main>
 <dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><p class="end"><button value="no" autofocus>Cancel</button> <button value="yes" id="asky" class="danger"></button></p></form></dialog>
 <div id="toast" role="status"></div>
-<script src="panel.js?v=e6fd0f6c"></script>
+<script src="panel.js?v=0d8690d5"></script>
 </body>
 </html>

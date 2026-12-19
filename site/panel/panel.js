@@ -83,7 +83,9 @@ function drawAttention() {
   if (ticks.at(-1) > 50) add('The game is running slowly.', '#console', 'See the log', true);
   if (waiting) add(`The server is full and ${waiting} are waiting.`, '#settings', 'Player limit', true);
   add(mins ? `Last backup was ${mins} min ago.` : 'Last backup was just now.', '#backups', 'Backups', mins > 60);
-  add(phase < phases.length - 1 ? `Phase: ${phases[phase][0].toLowerCase()}. Next: ${phases[phase + 1][0].toLowerCase()}.` : 'The event has ended.', '#plan', 'Event plan');
+  if (phase < phases.length - 1) add(`Phase: ${phases[phase][0].toLowerCase()}. Next: ${phases[phase + 1][0].toLowerCase()}.`, '#plan', 'Event plan');
+  else add('The event has ended. Your report is ready.', '../report/', 'See the report');
+  if (planned.length) add(`Next planned message at ${planned[0][0]}.`, '#plan', 'Event plan');
   // don't rebuild links under someone's keyboard focus
   if (!$('#attention').contains(document.activeElement)) $('#attention').replaceChildren(...items);
 }
@@ -139,6 +141,20 @@ $('#next').onclick = async () => {
   if (await ask(`Go to ${to}?`, "Everyone on the server is told. You can't go back a phase.", 'Go')) { phase++; log('Event phase: ' + to); drawPlan(); drawAttention(); toast(`The event is now: ${to}`); }
 };
 ['Map is generated in advance', 'Start was rehearsed with a full crowd', 'Backup is made and a restore is tested', 'Staff can sign in to the panel'].forEach((t, i) => $('#checks').append(el('label', {}, el('input', { type: 'checkbox', checked: i !== 2 }), t)));
+/* messages planned for later: sent to everyone at their time, while the page is open */
+const planned = [['19:55', 'The opening starts in five minutes'], ['21:30', 'Last call for team registration']];
+function drawPlanned() {
+  planned.sort((a, b) => a[0].localeCompare(b[0]));
+  $('#planned').replaceChildren(...planned.map((p, i) => el('li', {}, el('b', { textContent: p[0] }), el('span', { textContent: p[1] }),
+    el('button', { type: 'button', className: 'link', textContent: 'Remove', ariaLabel: `Remove the message at ${p[0]}`, onclick: () => { planned.splice(i, 1); drawPlanned(); drawAttention(); } }))),
+    ...(planned.length ? [] : [el('li', { className: 'muted', textContent: 'Nothing planned.' })]));
+}
+$('#plan-msg').onsubmit = e => { e.preventDefault(); planned.push([$('#ptime').value, $('#ptext').value.trim()]); $('#ptext').value = ''; drawPlanned(); drawAttention(); toast(`Planned for ${$('#ptime').value}`); };
+setInterval(() => {
+  const hm = new Date().toTimeString().slice(0, 5);
+  while (planned.length && planned[0][0] === hm) { const [, t] = planned.shift(); if (state === 'running') log('[Everyone] ' + t); drawPlanned(); drawAttention(); }
+}, 15000);
+
 $('#say').onsubmit = e => {
   e.preventDefault(); const t = $('#msg').value.trim(); if (!t) return;
   if (state !== 'running') return toast('The server is not running, so nobody would see it');
@@ -242,4 +258,4 @@ setInterval(() => {
   ticks.push(sample()); ticks = ticks.slice(-60); if (ticks.at(-1) > 45) log(`Slow tick: ${ticks.at(-1)} ms`, 'warn');
   drawPlayers(true); drawChart(); drawLoad(); drawAttention();
 }, STEP * 1000);
-drawPlan(); drawFiles(); setState('running'); route();
+drawPlan(); drawFiles(); drawPlanned(); setState('running'); route();

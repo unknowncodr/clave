@@ -33,6 +33,8 @@ dd { margin: 0; }
 .top nav { display: flex; gap: 1.75rem; font-size: 1.05rem; }
 .top nav a { white-space: nowrap; text-decoration: none; padding-block: .5rem; }
 .top nav a:hover { text-decoration: underline; }
+.top nav .signin { border: 1.5px solid currentColor; border-radius: 8px; padding: .35rem .8rem; }
+.top nav .signin:hover { background: #fff; color: var(--forest); text-decoration: none; }
 .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding-block: 2rem 4rem; }
 .lead { margin: 1.5rem 0 2rem; font-size: 1.25rem; max-width: 34ch; }
 figure { margin: 0; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Status: Clave</title>
+<link rel="icon" href="../favicon.svg?v=9a9aaae1" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=75159820">
+<link rel="stylesheet" href="../shared/pages.css?v=0f86c770">
+</head>
+<body>
+<div class="draft"><p class="wrap">Draft. Anything in a <span class="ph">dashed box</span> is a placeholder. Nothing here is on sale yet.</p></div>
+<header class="small-top"><div class="wrap top">
+  <a class="brand" href="../"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg>clave</a>
+  <nav aria-label="Main"><a class="wide" href="../setup/">Set up</a><a href="../help/">Help</a><a href="./" aria-current="page">Status</a><a href="../account/">Your events</a></nav>
+</div></header>
+<main class="wrap page">
+  <h1>Status</h1>
+  <p class="intro">How Clave's own parts are doing. Your event's server has its own live view in the panel.</p>
+  <p class="nodata">No servers run yet, so there is nothing to measure. When Clave opens, each block below is one day: green when everything worked, amber when something was slow, red when something was down.</p>
+  <ul class="status" id="status"></ul>
+  <h2 class="past">Past problems</h2>
+  <p class="muted">None yet. Problems and what we did about them will be written here, in plain words.</p>
+</main>
+<footer class="foot"><div class="wrap"><span>Clave. Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</span><span><a href="../help/">Help</a> · <a href="../account/">Your events</a></span></div></footer>
+<script>
+// No measurements exist yet, so every day is drawn as "no data". Nothing here is invented.
+const parts = [['Website and sign-in', 'Not running yet'], ['Panel', 'Not running yet'], ['Helsinki', 'Opens first'], ['Germany', 'Planned'], ['New York', 'Planned'], ['Los Angeles', 'Planned']];
+document.getElementById('status').replaceChildren(...parts.map(([name, state]) => {
+  const li = document.createElement('li');
+  li.innerHTML = '<div class="row"><b></b><span class="tag"></span></div><div class="days" aria-label="No data for the last 60 days"></div><div class="row muted small"><span>60 days ago</span><span>Today</span></div>';
+  li.querySelector('b').textContent = name; li.querySelector('.tag').textContent = state;
+  li.querySelector('.days').append(...Array.from({ length: 60 }, () => document.createElement('i')));
+  return li;
+}));
+</script>
+</body>
+</html>

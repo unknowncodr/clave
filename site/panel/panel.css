@@ -21,6 +21,7 @@ aside { background: var(--forest); color: #fff; padding: 22px 14px; display: fle
 .brand { display: flex; align-items: center; gap: .4rem; padding-inline: 6px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: -.03em; }
 .brand svg { width: 40px; height: 40px; fill: var(--mint); }
 .brand .lucky { fill: #fff; }
+.back { display: block; color: #fff; font-size: .98rem; padding: 0 6px; text-underline-offset: .2em; }
 nav { display: grid; gap: 2px; }
 nav a { color: #fff; text-decoration: none; padding: .55rem .75rem; border-radius: 8px; }
 nav a:hover { background: #ffffff1c; }
@@ -114,6 +115,9 @@ td button:not(.link) { padding: .2rem .7rem; min-height: 36px; margin-left: 6px;
 #phases .on { border-color: var(--light); }
 #phases b { display: block; }
 #phases span { color: var(--soft); font-size: 1rem; }
+.planned { list-style: none; padding: 0; margin: .2rem 0 .8rem; }
+.planned li { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .8rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+#plan-msg #ptime { flex: 0 0 7rem; }
 .checks label { display: flex; gap: 12px; align-items: center; padding: .55rem 0; border-top: 1px solid var(--line); }
 .crumb { margin-bottom: 8px; }
 #editor { margin-top: 22px; display: grid; gap: 8px; }
@@ -139,6 +143,7 @@ dialog .end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1.
   nav { position: sticky; top: 0; z-index: 3; background: var(--forest); display: flex; overflow-x: auto; gap: 4px; padding: 8px 12px 10px; scrollbar-width: none; }
   nav a { white-space: nowrap; }
   .note { background: var(--ink); color: #fff; padding: 8px 16px; margin: 0; }
+  .back { background: var(--forest); padding: 6px 16px 0; }
   .power { width: 100%; }
   .power button { flex: 1; }
   #phases { grid-template-columns: 1fr; }

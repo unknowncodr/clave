@@ -1,0 +1,51 @@
+.small { font-size: .95rem; }
+.state.off::before { background: var(--ink); border: 0; }
+.sum { display: grid; gap: 2.2rem; }
+.crowd .mini { width: 100%; height: 15rem; margin: .8rem auto 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.figures { margin: .4rem 0 0; }
+.figures div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.figures dt { color: var(--soft); }
+.figures dd { font-weight: 600; }
+#timeline li { justify-content: flex-start; gap: 1rem; }
+#timeline li::before { content: ""; width: .8rem; height: .8rem; border-radius: 2px; background: var(--ink); flex: none; }
+#timeline li.soon::before { background: none; border: 2px solid var(--soft); }
+#timeline b { min-width: 7.5rem; }
+.days { display: grid; grid-template-columns: repeat(15, 1fr); gap: .3rem; margin: .8rem 0 1.1rem; max-width: 26rem; }
+.days i { aspect-ratio: 1; border-radius: 3px; background: var(--leaf); }
+.days i.past { background: #d3e6da; }
+.two { display: grid; gap: 1.6rem 3rem; margin-top: 1.6rem; }
+.two h3 { margin: 0 0 .3rem; }
+#notes li, #tips li { justify-content: flex-start; }
+#files .scroll { margin-top: 1rem; }
+.later { display: grid; gap: 1.4rem 3rem; margin-top: 2rem; }
+.later h3 { margin: 0 0 .3rem; }
+.later button { margin-top: .8rem; }
+.rate { display: grid; gap: .5rem; max-width: 40rem; margin-top: 1rem; }
+.rate legend { font-weight: 600; margin-bottom: .6rem; padding: 0; }
+.rate label { font-weight: 600; margin-top: .6rem; }
+.rate textarea { width: 100%; resize: vertical; }
+.stars { display: flex; gap: .5rem; }
+.stars label { margin: 0; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 8px; background: #d3e6da; color: var(--forest); font-size: 1.2rem; cursor: pointer; }
+.stars label.on { background: var(--leaf); color: #fff; }
+.stars label:has(:focus-visible) { outline: 3px solid var(--light); outline-offset: 2px; }
+#feedback h2 { font-size: 2rem; }
+
+@media (min-width: 900px) {
+  .two, .later { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .sum { grid-template-columns: minmax(16rem, 1fr) 1.2fr 1.2fr; gap: 2.5vw; }
+}
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (min-height: 560px) {
+  #players, #speed { overflow: hidden; }
+  .chart { flex: 1; height: auto; min-height: 160px; margin-top: 1rem; }
+  .crowd { display: flex; flex-direction: column; min-height: 0; }
+  .crowd .mini { flex: 1; min-height: 0; height: 100%; }
+  .sum { flex: 1; min-height: 0; }
+  #summary, #files, #feedback { overflow: auto; }
+}
+@media (max-width: 760px) {
+  .figures div { grid-template-columns: 7.5rem 1fr; }
+  #downloads td:nth-child(2), #files th:nth-child(2) { display: none; }
+}

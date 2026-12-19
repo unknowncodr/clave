@@ -11,6 +11,11 @@ Clave is a planned hosting service for big Minecraft events: rent a whole machin
 | Website | `/` | Seven parts, each filling one computer screen |
 | Server setup | `/setup/` | Seven steps: event, software, size and dates, location, world, extras, review |
 | Panel | `/panel/` | Seven screens for running an event, with made-up players and data |
+| Request | `/request/` | From sent request to ready server, in seven stages |
+| Your events | `/account/` | Pretend sign-in, every event, the team, account settings |
+| Report | `/report/` | After the event: players, speed, files, feedback |
+| Help, Status | `/help/`, `/status/` | Questions and answers with search; status with no data yet |
+| Not found | `/404.html` | Shown by GitHub Pages for any wrong address |
 | Your request | `/request/` | Seven stages from "Send the request" to a ready server: sent, checked, offer, accepted, setting up, rehearsal, ready |
 
 **There is no backend.** Nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
@@ -69,7 +74,10 @@ brand/map.txt, make-map.js     the block map on the website (Natural Earth, publ
 brand/make-globe.js            where the globe has land, into site/setup/globe-land.js (same source)
 docs/plan.md                   the service plan, costs and open decisions
 docs/name-check.md             who else uses the name Clave
-tests/check.py                 clicks through all three parts and checks that they fit
+site/shared/                   helpers and styles shared by the newer pages
+brand/make-og.py               draws site/og.png, the picture shown when the link is shared
+docs/review.md                 review of the whole interface, 19 December, with ideas for later
+tests/check.py                 clicks through every page and checks that they fit
 .github/workflows/pages.yml    publishes site/ to GitHub Pages on every push to main
 ```
 
@@ -107,10 +115,12 @@ Details and prices are in `docs/plan.md`. Check them again before relying on the
 Suggested, not decided. All as drafts with made-up data:
 
 1. ~~**From request to ready server**~~: done as a first draft on 17 December 2026 (`/request/`).
-2. **Sign-in and "My servers":** upcoming, running and finished events.
-3. **After the event:** download the world, a summary, and when files are deleted.
+2. ~~**Sign-in and "My servers"**~~: done on 19 December (`/account/`).
+3. ~~**After the event**~~: done on 19 December (`/report/`).
 4. **Clave's own view:** incoming requests, booked machines and running servers.
-5. **Small pages:** help, status, terms and privacy as marked placeholders.
+5. ~~**Small pages**~~: help and status done on 19 December. Terms and privacy are still to come.
+
+More ideas are in `docs/review.md`.
 
 ## Limits that still apply
 
