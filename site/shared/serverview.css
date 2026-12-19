@@ -44,7 +44,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem .3rem .35rem; min-height: 38px; border-radius: 999px; border-color: var(--line); font-weight: 600; }
 .chip:hover { border-color: var(--leaf); }
-.head { display: block; flex: none; width: 20px; height: 20px; image-rendering: pixelated; border-radius: 3px; }
+.face { display: block; flex: none; width: 20px; height: 20px; image-rendering: pixelated; border-radius: 3px; }
 .chips.big .chip { padding: .45rem .9rem .45rem .45rem; }
 .sv-console .log { height: min(52vh, 34rem); margin: 0 0 .6rem; }
 .sv-console .row { display: flex; gap: .5rem; }
@@ -62,7 +62,7 @@
 .sv-player { width: min(62rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 1.2rem 1.4rem; }
 .sv-player .dhead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .9rem; }
 .sv-player h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1.6rem; }
-.sv-player h2 .head { width: 32px; height: 32px; }
+.sv-player h2 .face { width: 32px; height: 32px; }
 .sv-player h2 { line-height: 1.1; }
 .sv-player .tag { font-size: .85rem; }
 .pgrid { display: grid; gap: 1.4rem; }
