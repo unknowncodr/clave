@@ -4,6 +4,8 @@ Draft for discussion, 15 December 2026. **Scope for now (17 December 2026): the 
 
 ## What is sold
 
+**Update, 19 December:** two products. The **event server** (below) on machines Clave keeps for events, and **your own machine**: a whole dedicated machine rented by the day or month, where the customer runs as many servers as they like, each in its own container (for example LXC or Docker with fixed limits, to be chosen), including proxy networks. The draft is `/machine/`. Monthly rental of a whole machine replaces the earlier "large server".
+
 | | Event server | Large server |
 |---|---|---|
 | For | One event: civilization events, tournaments, launches | Communities that are always big |

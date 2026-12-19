@@ -16,6 +16,8 @@ REQUEST = ["sent", "checked", "offer", "confirmed", "preparing", "rehearsal", "r
 REPORT = ["summary", "players", "speed", "files", "feedback"]
 ACCOUNT = ["events", "team", "account"]
 PLAIN = ["help/", "status/", "no-such-page/"]
+MACHINE = ["overview", "servers", "network", "resources", "backups", "machine"]
+ADMIN = ["fleet", "requests", "calendar", "incidents"]
 FITS = """[document.documentElement.scrollWidth - innerWidth,
   document.documentElement.scrollHeight - innerHeight,
   (f => f ? f.scrollHeight - f.clientHeight : 0)(document.querySelector('form#f'))]"""
@@ -59,7 +61,7 @@ with sync_playwright() as pw:
             p.wait_for_timeout(150)
             check(p.evaluate(FITS)[0] <= 0, f"{page_} is wider than {w}x{h}")
             picture(p, f"{page_.strip('/')}-{w}", full=True)
-        for where, steps in (("setup", SETUP), ("panel", PANEL), ("request", REQUEST), ("report", REPORT), ("account", ACCOUNT)):
+        for where, steps in (("setup", SETUP), ("panel", PANEL), ("request", REQUEST), ("report", REPORT), ("account", ACCOUNT), ("machine", MACHINE), ("admin", ADMIN)):
             for step in steps:
                 p.goto(f"{BASE}{where}/#{step}")
                 p.reload()  # a new hash alone does not reload the page
@@ -149,7 +151,43 @@ with sync_playwright() as pw:
     p.click("text=Plan it")
     check("Check message" in p.inner_text("#planned"), "planning a message does not work")
 
+    # your own machine: empty it, build a proxy network, add one server, and refuse too many cores
+    p.goto(BASE + "machine/#machine")
+    p.evaluate("localStorage.removeItem('clave-machine')")
+    p.reload()
+    p.click("#wipe")
+    p.click("#asky")
+    p.click("#newserver")
+    p.locator(".tpl", has_text="Proxy network").click()
+    p.click("#cgo")
+    p.wait_for_timeout(300)
+    check(p.locator("#srvcards .srv").count() == 4, "the proxy network template does not make four servers")
+    p.click("#newserver")
+    p.fill("#cname", "Creative")
+    p.click("#cgo")
+    p.wait_for_timeout(200)
+    check(p.locator("#srvcards .srv").count() == 5, "a new server is not created")
+    p.click("aside nav a[href='#network']")
+    check(p.locator("#topo .node").count() == 6, "the network drawing does not show players, the proxy and every server")
+    p.click("aside nav a[href='#resources']")
+    p.locator("#restbody input[name=cores]").first.fill("40")
+    check(p.is_disabled("#saveres"), "more cores than the machine has are accepted")
+
+    # staff: the worst machine is first, and a request can be offered and booked
+    p.goto(BASE + "admin/#fleet")
+    p.evaluate("localStorage.removeItem('clave-admin')")
+    p.reload()
+    check("Down" in p.locator("#fbody tr").first.inner_text(), "the fleet does not put the down machine first")
+    check("Critical" in p.locator("#fbody tr").nth(1).inner_text(), "the fleet does not put the critical machine second")
+    p.click("aside nav a[href='#requests']")
+    p.locator("#rdetail button", has_text="Send offer").click()
+    p.click("#asky")
+    p.locator("#rdetail button", has_text="book it").click()
+    check("Booked" in p.inner_text("#rdetail"), "a request cannot be booked")
+
     # panel: popups can be read, and stopping works
+    p.goto(BASE + "panel/")
+    p.wait_for_timeout(300)
     p.click("#stop")
     check(p.evaluate("getComputedStyle(document.querySelector('#ask')).backgroundColor") == "rgb(255, 255, 255)", "the popup has no white background")
     p.click("#asky")

@@ -36,6 +36,7 @@ function events() {
   }
   list.push(
     { name: 'Spring Civilization', what: 'Fabric, 1.21.1, Helsinki', when: `${day(inDays(-1))} to ${day(inDays(1))}`, group: 'live', state: ['Running', ''], fill: .71, go: ['../panel/', 'Open the panel'], players: '142 of 200 players in', sample: true },
+    { name: 'Network machine', what: 'Your own machine: proxy, lobby and 3 servers, Helsinki', when: 'Rented monthly', group: 'live', state: ['Running', ''], fill: .8, go: ['../machine/', 'Open the machine'], players: '27 players online', sample: true },
     { name: 'Builders Weekend', what: 'Paper, 26.3, Germany', when: `${day(inDays(12))} to ${day(inDays(13))}`, group: 'soon', state: ['Setting up', 'wait'], fill: .4, go: ['../request/#preparing', 'Follow the setup'], players: 'Up to 80 players', sample: true },
     { name: 'Winter Cup', what: 'Paper, 1.21.11, Helsinki', when: `${day(inDays(-24))}`, group: 'done', state: ['Finished', 'off'], fill: 1, done: true, go: ['../report/', 'See the report'], players: '96 players joined', sample: true });
   return list;

@@ -48,6 +48,8 @@ const art = {
   // thirty days: a few rented, or all of them
   days: ['oooooooooo', 'oooLXXXooo', 'oooooooooo'],
   month: ['XXXXXXXXXX', 'XXXXXXXXXX', 'XXXXXXXXXX'],
+  // one machine shared out: a proxy, then servers in their own containers
+  machine: ['L.XXX.XX.o', 'L.XXX.XX.o', 'L.XXX.XX.o'],
   rush: [
     'XXXXXXXXXXX.o..........',
     'XXXXXXXXXXXXo..........',

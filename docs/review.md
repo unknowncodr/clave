@@ -25,7 +25,7 @@ A pass over every page, at 16:9 and on a phone. Clave is still an interface only
 
 Roughly in order of how much they would help.
 
-1. **Clave's own view.** Incoming requests, a calendar of booked machines and every running server, for the people who run Clave.
+1. ~~**Clave's own view.**~~ Done on 19 December (`/admin/`), with the customer's own machine (`/machine/`).
 2. **Join page for players.** A page an organiser shares with players: the address, the mods to install, rules and the start time, with the join queue's place in line.
 3. **Event plan as a timeline.** Phases, planned messages, the border and PvP changes on one line over the event days.
 4. **Compare plans.** Side by side what an event server and a monthly server include, once prices exist.

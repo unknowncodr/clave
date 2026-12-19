@@ -16,6 +16,8 @@ Clave is a planned hosting service for big Minecraft events: rent a whole machin
 | Report | `/report/` | After the event: players, speed, files, feedback |
 | Help, Status | `/help/`, `/status/` | Questions and answers with search; status with no data yet |
 | Not found | `/404.html` | Shown by GitHub Pages for any wrong address |
+| Your own machine | `/machine/` | A whole rented machine: servers in their own containers, proxy network, resources, backups |
+| Staff | `/admin/` | Clave's own view: fleet health sorted by trouble, requests, calendar, incidents. Linked from `/status/` |
 | Your request | `/request/` | Seven stages from "Send the request" to a ready server: sent, checked, offer, accepted, setting up, rehearsal, ready |
 
 **There is no backend.** Nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
@@ -27,6 +29,10 @@ Clave is a planned hosting service for big Minecraft events: rent a whole machin
 3. Optional, for the checks: `pip install playwright`, then `playwright install chromium`, then `python tests/check.py` while the site is running.
 
 **Working together.** The code is at https://github.com/unknowncodr/clave. Clone it, work on a branch or straight on `main`, and pull before you start. Every push to `main` publishes `site/` to https://clave.nomyi.se within a minute or two (`.github/workflows/pages.yml`), so check before you push.
+
+## Two ways to host
+
+Decided 19 December. **Event server:** the default. We set up the customer's event on a machine we keep for hosting events, with a rehearsal. **Your own machine:** the customer rents a whole dedicated machine and builds servers on it themselves, each in its own container with its own cores, memory and disk, for example a Velocity proxy with a lobby and game servers. Clave's staff see both kinds of machine, plus spares, in `/admin/`.
 
 ## Decisions by the owner
 

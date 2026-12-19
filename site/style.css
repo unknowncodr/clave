@@ -49,6 +49,7 @@ figcaption { text-align: center; text-wrap: balance; margin-top: 1rem; font-size
 .offer .art { width: min(100%, 15rem); margin-bottom: 1.4rem; }
 .offer h3 { font-size: 1.7rem; }
 .offer > p { margin-top: .6rem; }
+.offer p a { color: inherit; font-weight: 600; }
 .later { margin-left: .5rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--forest); background: var(--mist); border-radius: 6px; padding: .2em .6em; vertical-align: middle; white-space: nowrap; }
 
 /* set up */
