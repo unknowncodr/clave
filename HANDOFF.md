@@ -18,9 +18,10 @@ Clave is a planned hosting service for big Minecraft events: rent a whole machin
 | Not found | `/404.html` | Shown by GitHub Pages for any wrong address |
 | Your own machine | `/machine/` | A whole rented machine: servers in their own containers, proxy network, resources, backups |
 | Staff | `/admin/` | Clave's own view: fleet health sorted by trouble, requests, calendar, incidents. Linked from `/status/` |
+| catrack | `/catrack/` | **The first real connection.** The owner's own computer and its Minecraft servers, run by the CatRack agent. Not linked from anywhere public; shows under Your events only in a browser that has connected |
 | Your request | `/request/` | Seven stages from "Send the request" to a ready server: sent, checked, offer, accepted, setting up, rehearsal, ready |
 
-**There is no backend.** Nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
+**There is no backend,** with one exception: `/catrack/` talks to a real CatRack agent (below). Otherwise nothing is sent, saved on a server, ordered or published. No domain, company, machine or account exists. The owner said on 17 December: "Im only building the interface for now with no real backend functionality."
 
 ## Start
 
@@ -84,6 +85,11 @@ site/shared/                   helpers and styles shared by the newer pages
 brand/make-og.py               draws site/og.png, the picture shown when the link is shared
 docs/review.md                 review of the whole interface, 19 December, with ideas for later
 tests/check.py                 clicks through every page and checks that they fit
+tests/mock-agent.js            a stand-in CatRack agent for the checks
+site/catrack/                  the owner's own computer, through the CatRack agent
+site/shared/serverview.*       the server list and one server in full, for any machine
+site/shared/mcinv.*            the Minecraft inventory, drawn like the game
+site/shared/agent.js           talking to a CatRack agent, real or pretend
 .github/workflows/pages.yml    publishes site/ to GitHub Pages on every push to main
 ```
 
@@ -97,6 +103,12 @@ tests/check.py                 clicks through every page and checks that they fi
 - **Delay figures.** The location step shows the least delay that distance allows (light in fibre, there and back). It is not a measurement, and the page says so.
 - **Panel data** is invented in `panel.js`: player names, tick times, files and backups.
 - **Request.** "Send the request" in the setup saves `clave-request` in `localStorage` (the setup, when it was sent, and the customer's own messages) and opens `/request/#sent`. The stage is the `#` part of the address, so any stage can be previewed. Without a saved request the page shows a sample. Clave's messages are written per stage in `request.js`. The clover fills as the work goes on: the plain leaves by the rehearsal, the lucky leaf only when the server is ready. Price, payment, terms, reply time and support are dashed placeholders.
+
+- **Server view** (`site/shared/serverview.js`, `.css`). One view for any machine's Minecraft servers: a list with search and filters, then per server an overview with charts, the console, players and settings. It works on a "link" (`site/shared/agent.js`): `SocketLink` talks to a real CatRack agent, `SampleLink` is a pretend agent in the browser with the same messages. The sample machine page uses `SampleLink` (the **Open** button on a server), catrack uses `SocketLink`.
+- **Inventory** (`site/shared/mcinv.js`, `.css`). Drawn like the game: the same screens, slot sizes, tooltips, counts, durability bars and Minecraft font (IdreesInc, OFL, `site/fonts/`). Shulker boxes, chests and bundles open. Item pictures come from jsDelivr: the newest set at first, then the server's own version (from `InventivetalentDev/minecraft-assets`), with blocks drawn as real cubes. Sample players are in `samples.js`.
+- **catrack, and keeping it private.** The page holds no secrets. You type the agent's address and its key; the browser then talks straight to the agent (`wss://.../ws?token=`). The key is kept only for the tab, or in `localStorage` if "Stay connected" is ticked, and goes nowhere but the agent. Anyone without the key sees only the connect form. **But** anyone who can push to this repository can change the page's code, and that code runs with the key in the browser. Protect `main` (pull requests with the owner's review), or give the agent a key for Clave with fewer rights (CatRack can make keys per server, see its `auth.js`).
+- **CatRack agent changes** (in its own repository, `catrack-backend`). Only additions, so CatRack's own dashboard still works: `damage` and `maxDamage` on worn items, and a `host_stats` message every 5 seconds with the whole machine's processor and memory use.
+- **Tests and catrack.** `tests/mock-agent.js` is a stand-in agent (Node, no packages) on port 8068 with the key `test-token-for-clave`. `tests/check.py` starts it by itself.
 
 ## Learned the hard way
 

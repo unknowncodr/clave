@@ -34,6 +34,10 @@ function events() {
   if (setup && (!request || JSON.stringify(setup) !== JSON.stringify(request.setup))) {
     list.push({ name: String(setup.name || 'Unsent setup').slice(0, 40), what: label(setup), when: 'Not sent yet', group: 'soon', state: ['Draft', 'off'], fill: 0, go: ['../setup/#review', 'Carry on'], players: `Up to ${+setup.players || 100} players` });
   }
+  // Your own computer, once this browser has connected to its CatRack agent. Nobody else sees it.
+  let catrack = false;
+  try { catrack = !!localStorage.getItem('clave-catrack-url'); } catch { /* storage off */ }
+  if (catrack) list.push({ name: 'catrack', what: 'Your own computer and its Minecraft servers', when: 'Always on hand', group: 'live', state: ['Private', 'mine'], go: ['../catrack/', 'Open catrack'], players: 'Only this browser can see it', pic: '../catrack/caticon.png' });
   list.push(
     { name: 'Spring Civilization', what: 'Fabric, 1.21.1, Helsinki', when: `${day(inDays(-1))} to ${day(inDays(1))}`, group: 'live', state: ['Running', ''], fill: .71, go: ['../panel/', 'Open the panel'], players: '142 of 200 players in', sample: true },
     { name: 'Network machine', what: 'Your own machine: proxy, lobby and 3 servers, Helsinki', when: 'Rented monthly', group: 'live', state: ['Running', ''], fill: .8, go: ['../machine/', 'Open the machine'], players: '27 players online', sample: true },
@@ -47,7 +51,7 @@ function drawEvents() {
   $('#hello').textContent = `${user.name ? user.name + ', you' : 'You'} have ${many(all.filter(e => e.group !== 'done').length, 'event')} coming up or running.`;
   $('#list').replaceChildren(...shown.map(e => el('li', {},
     el('a', { className: 'event', href: e.go[0] },
-      el('span', { className: 'pic' }, clover(e.fill, e.done ? 'done' : '')),
+      el('span', { className: 'pic' + (e.pic ? ' img' : '') }, e.pic ? el('img', { src: e.pic, alt: '', width: 64, height: 64 }) : clover(e.fill, e.done ? 'done' : '')),
       el('span', { className: 'body' },
         el('span', { className: 'top' }, el('b', { textContent: e.name }), el('span', { className: 'tag ' + e.state[1], textContent: e.state[0] }), ...(e.sample ? [el('span', { className: 'tag sample', textContent: 'Sample' })] : [])),
         el('span', { className: 'muted', textContent: e.what }),

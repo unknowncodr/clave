@@ -1,0 +1,30 @@
+.small { font-size: .95rem; }
+.warn { color: var(--red); font-weight: 600; min-height: 1.5em; }
+code { font-family: var(--mono); font-size: .95rem; }
+.mach { display: flex; align-items: center; gap: .7rem; padding: .7rem; border-radius: 12px; background: #ffffff1a; }
+.mach img { border-radius: 8px; image-rendering: pixelated; background: #fff3; }
+.mach b { display: block; font-size: 1.2rem; }
+.mach span { font-size: .9rem; color: var(--mint); }
+.mach span.on::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; background: var(--bright, #3ddc84); border-radius: 2px; }
+.mach span.wait { color: #ffd27a; }
+.gate { max-width: 30rem; margin: 4vh auto 0; display: grid; gap: .7rem; }
+.gate > img { image-rendering: pixelated; border-radius: 16px; background: var(--mist); }
+.gate h1 { font-size: 2.2rem; letter-spacing: -.03em; }
+.gate form { display: grid; gap: .45rem; margin-top: .6rem; }
+.gate label { font-weight: 600; margin-top: .3rem; }
+.gate .tick { display: flex; flex-direction: row; align-items: center; gap: .5rem; font-weight: 400; }
+.gate button { margin-top: .5rem; }
+.help { margin-top: .6rem; }
+.help p { margin-top: .5rem; }
+#connection h2 { margin: 2rem 0 .4rem; }
+.facts { margin: 1rem 0 0; max-width: 46rem; }
+.facts div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--soft); }
+.facts dd { overflow-wrap: anywhere; }
+.act { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+@media (min-width: 1100px) and (min-aspect-ratio: 3/2) and (min-height: 560px) {
+  main > section { overflow: auto; padding: 3px; }
+}
+@media (max-width: 760px) {
+  .mach { margin: 0; border-radius: 0; background: var(--forest); color: #fff; padding: 6px 16px; }
+}

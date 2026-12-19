@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>catrack: Clave</title>
+<link rel="icon" href="caticon.png?v=c15ff063" type="image/png">
+<link rel="stylesheet" href="../panel/panel.css?v=953adc9b">
+<link rel="stylesheet" href="../shared/app.css?v=c2329a7f">
+<link rel="stylesheet" href="../shared/mcinv.css?v=0261f019">
+<link rel="stylesheet" href="../shared/serverview.css?v=f867fc6e">
+<link rel="stylesheet" href="catrack.css?v=8e8d3dc5">
+</head>
+<body>
+<aside>
+  <a class="brand" href="../" aria-label="Clave, back to the website"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg>clave</a>
+  <a class="back" href="../account/">Your events</a>
+  <div class="mach"><img src="caticon.png?v=c15ff063" alt="" width="44" height="44"><div><b>catrack</b><span id="pill">Not connected</span></div></div>
+  <nav aria-label="catrack"><a href="#servers">Servers</a><a href="#connection">Connection</a></nav>
+  <p class="note">Your own computer. Private: only someone with its key can open it, and the key never leaves this browser except to talk to the machine.</p>
+</aside>
+<main>
+  <section id="servers" data-title="catrack">
+    <div id="gate" class="gate">
+      <img src="caticon.png?v=c15ff063" alt="" width="96" height="96">
+      <h1>Connect to catrack</h1>
+      <p class="muted">The CatRack agent on your computer runs your Minecraft servers. Clave talks straight to it from this browser; nothing goes through Clave.</p>
+      <form id="conn">
+        <label for="url">Address of the agent</label>
+        <input id="url" type="url" required placeholder="https://your-tunnel.example.com" autocomplete="url" spellcheck="false">
+        <label for="tok">Key (the agent's token)</label>
+        <input id="tok" type="password" required autocomplete="current-password" spellcheck="false">
+        <label class="tick"><input type="checkbox" id="keep"> Stay connected on this device</label>
+        <p class="muted small">Without this, the key is forgotten when you close the tab. Only tick it on your own device.</p>
+        <button class="main" id="go">Connect</button>
+        <p id="err" class="warn" role="alert"></p>
+      </form>
+      <details class="help"><summary>Where do I find these?</summary>
+        <p>Start the agent on your PC (<code>start-server.bat</code> in <code>catrack-backend</code>). The address is your tunnel's https address, without <code>/ws</code>. The key is <code>AGENT_TOKEN</code> in the agent's <code>.env</code>. On this PC you can also use <code>http://localhost:8067</code> while Clave runs locally.</p>
+      </details>
+    </div>
+    <div id="view" hidden></div>
+  </section>
+  <section id="connection" data-title="Connection: catrack">
+    <h1>Connection</h1>
+    <dl class="facts" id="info"></dl>
+    <h2>What this key may do</h2>
+    <ul class="rows" id="perms"></ul>
+    <p class="act"><button type="button" id="reconnect">Connect again</button> <button type="button" id="forget" class="danger">Disconnect and forget</button></p>
+    <p class="muted small">Clave keeps the address in this browser so the machine shows under Your events. The key is kept only for this tab unless you chose to stay connected.</p>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><p class="end"><button value="no" autofocus>Cancel</button> <button value="yes" id="asky"></button></p></form></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js" crossorigin="anonymous"></script>
+<script src="../shared/app.js?v=fb3368a3"></script>
+<script src="../shared/mcinv.js?v=9b4573c4"></script>
+<script src="../shared/agent.js?v=75bf5360"></script>
+<script src="../shared/serverview.js?v=101114b6"></script>
+<script src="catrack.js?v=fcf9814f"></script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 """Clicks through the website, setup and panel, and checks that they fit common screens.
+It also starts tests/mock-agent.js (needs Node) to connect the catrack page to a stand-in agent.
 
 Start the site first (python serve.py). Needs:  pip install playwright  and  playwright install chromium
 Then:  python tests/check.py            add  --pictures folder  to save a screenshot of every screen
 """
 import pathlib
+import subprocess
 import sys
+import time
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8790/"
@@ -15,7 +18,7 @@ PANEL = ["overview", "players", "console", "plan", "files", "backups", "settings
 REQUEST = ["sent", "checked", "offer", "confirmed", "preparing", "rehearsal", "ready"]
 REPORT = ["summary", "players", "speed", "files", "feedback"]
 ACCOUNT = ["events", "team", "account"]
-PLAIN = ["help/", "status/", "no-such-page/"]
+PLAIN = ["help/", "status/", "no-such-page/", "catrack/"]
 MACHINE = ["overview", "servers", "network", "resources", "backups", "machine"]
 ADMIN = ["fleet", "requests", "calendar", "incidents"]
 FITS = """[document.documentElement.scrollWidth - innerWidth,
@@ -37,7 +40,8 @@ with sync_playwright() as pw:
     def page(w, h):
         p = browser.new_context(viewport={"width": w, "height": h}).new_page()
         p.on("pageerror", lambda e: problems.append(f"script error: {e}"))
-        p.on("response", lambda r: r.status >= 400 and "no-such-page" not in r.url and problems.append(f"{r.status}: {r.url}"))
+        # only this site's files: item textures are looked up on a CDN, and a missing one is expected
+        p.on("response", lambda r: r.status >= 400 and r.url.startswith(BASE) and "no-such-page" not in r.url and problems.append(f"{r.status}: {r.url}"))
         return p
 
     def picture(p, name, full=False):
@@ -172,6 +176,53 @@ with sync_playwright() as pw:
     p.click("aside nav a[href='#resources']")
     p.locator("#restbody input[name=cores]").first.fill("40")
     check(p.is_disabled("#saveres"), "more cores than the machine has are accepted")
+
+    # one server in full on the sample machine, with a player's inventory
+    p.goto(BASE + "machine/#servers")
+    p.evaluate("localStorage.removeItem('clave-machine')")
+    p.reload()
+    p.locator("#srvcards .srv", has_text="Survival").locator("button", has_text="Open").click()
+    p.wait_for_timeout(1500)
+    check("Survival" in p.inner_text("#sv .sv-head"), "opening a server on the machine does not show it")
+    p.locator("#sv .chip").first.click()
+    p.wait_for_timeout(800)
+    check(p.locator("#svPlayer .mc-slot").count() == 46, "the player's inventory does not have all its slots")
+    p.keyboard.press("Escape")
+
+    # catrack: a wrong key is refused, the right one shows the servers, and a command reaches the console
+    agent = subprocess.Popen(["node", str(pathlib.Path(__file__).with_name("mock-agent.js"))], stdout=subprocess.PIPE, text=True)
+    try:
+        agent.stdout.readline()  # waits until it listens
+        p.goto(BASE + "catrack/")
+        p.evaluate("[localStorage, sessionStorage].forEach(s => Object.keys(s).filter(k => k.startsWith('clave-catrack')).forEach(k => s.removeItem(k)))")
+        p.reload()
+        p.fill("#url", "http://127.0.0.1:8068")
+        p.fill("#tok", "not-the-right-key-at-all")
+        p.click("#go")
+        p.wait_for_timeout(1500)
+        check("did not accept" in p.inner_text("#err"), "catrack does not say the key is wrong")
+        p.fill("#tok", "test-token-for-clave")
+        p.click("#go")
+        p.wait_for_timeout(1500)
+        check(p.locator(".sv-card").count() == 4, "catrack does not list the agent's servers")
+        check(p.evaluate("!localStorage.getItem('clave-catrack-token')"), "catrack keeps the key after the tab closes without being asked to")
+        p.locator(".sv-card", has_text="Survival").click()
+        p.locator(".sv-tabs button", has_text="Console").click()
+        p.fill("#svCmd", "list")
+        p.keyboard.press("Enter")
+        p.wait_for_timeout(500)
+        check("players online" in p.inner_text("#svLog"), "a console command gets no answer")
+        p.locator(".sv-tabs button", has_text="Players").click()
+        p.locator("#sv .chip, .sv-detail .chip").first.click()
+        p.wait_for_timeout(800)
+        p.locator("#svPlayer .mc-slot[aria-label*='can be opened']").first.click()
+        check(p.locator(".mc-over").count() >= 1, "a shulker box in the inventory does not open")
+        p.keyboard.press("Escape")
+        p.keyboard.press("Escape")
+        p.goto(BASE + "account/")
+        check(p.locator("#list .event", has_text="catrack").count() == 1, "Your events does not show the connected computer")
+    finally:
+        agent.kill()
 
     # staff: the worst machine is first, and a request can be offered and booked
     p.goto(BASE + "admin/#fleet")

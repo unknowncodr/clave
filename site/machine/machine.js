@@ -59,7 +59,7 @@ function drawOverview() {
     ['Memory', `${used('mem')} of ${SPEC.mem - SPEC.system} GB given out`], ['Disk', `${used('disk')} of ${SPEC.disk} GB given out`], ['Place', SPEC.city], ['Address', host()],
   ].map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
   $('#ovservers').replaceChildren(...m.servers.map(s => el('li', {},
-    el('span', { className: 'chip', textContent: short(s) }), el('span', { className: 'nm' }, el('b', { textContent: s.name }), el('span', { className: 'muted', textContent: `${s.soft} ${s.ver.split(' ')[0]}, ${ROLE[s.role].toLowerCase()}` })),
+    el('span', { className: 'kind', textContent: short(s) }), el('span', { className: 'nm' }, el('b', { textContent: s.name }), el('span', { className: 'muted', textContent: `${s.soft} ${s.ver.split(' ')[0]}, ${ROLE[s.role].toLowerCase()}` })),
     stateTag(s), el('span', { className: 'n', textContent: s.state === 'running' && s.role !== 'proxy' ? many(s.players, 'player') : '' }))));
   const total = m.servers.filter(s => s.role !== 'proxy').reduce((t, s) => t + s.players, 0);
   $('#ovplayers').textContent = total;
@@ -88,7 +88,7 @@ async function remove(s) {
 }
 function drawServers() {
   $('#srvcards').replaceChildren(...m.servers.map(s => el('article', { className: 'card srv' },
-    el('div', { className: 'top' }, el('span', { className: 'chip', textContent: short(s) }), el('div', {}, el('h3', { textContent: s.name }), el('p', { className: 'muted', textContent: `${s.soft} ${s.ver}` })), stateTag(s)),
+    el('div', { className: 'top' }, el('span', { className: 'kind', textContent: short(s) }), el('div', {}, el('h3', { textContent: s.name }), el('p', { className: 'muted', textContent: `${s.soft} ${s.ver}` })), stateTag(s)),
     el('dl', { className: 'facts' }, ...[
       ['Role', ROLE[s.role]], ['Join at', port(s) ? `${host()}${port(s) === 25565 ? '' : ':' + port(s)}` : `Through the proxy, as "${s.name.toLowerCase()}"`],
       ['Gets', `${many(s.cores, 'core')}${s.fast ? ', fast' : ''}, ${s.mem} GB, ${s.disk} GB disk`], ['Players', s.role === 'proxy' ? 'Passes them on' : s.state === 'running' ? `${s.players} online` : 'None'],
@@ -96,7 +96,7 @@ function drawServers() {
     el('p', { className: 'act' },
       s.state === 'stopped' ? el('button', { type: 'button', className: 'main', textContent: 'Start', onclick: () => power(s, 'running') }) : el('button', { type: 'button', textContent: 'Stop', disabled: s.state === 'starting', onclick: () => power(s, 'stopped') }),
       el('button', { type: 'button', textContent: 'Console', disabled: s.state !== 'running', onclick: () => openConsole(s) }),
-      el('a', { className: 'button', href: '../panel/', textContent: 'Full panel' }),
+      el('button', { type: 'button', textContent: 'Open', disabled: s.role === 'proxy', title: s.role === 'proxy' ? 'The proxy has no world or players of its own' : '', onclick: () => openDetail(s) }),
       el('button', { type: 'button', className: 'danger', textContent: 'Delete', ariaLabel: 'Delete ' + s.name, onclick: () => remove(s) })))),
   el('button', { type: 'button', className: 'card add', onclick: openCreate }, el('b', { textContent: 'New server' }), el('span', { className: 'muted', textContent: `${many(free().cores, 'core')} and ${free().mem} GB free` })));
 }
@@ -273,6 +273,20 @@ function tick() {
   }
   drawOverview(); if (!$('#servers').hidden) drawServers();
 }
+/* one server in full: the same view as a real machine, fed by a stand-in agent in this browser */
+let sv = null, svLink = null;
+function openDetail(s) {
+  svLink?.close();
+  const crowd = { lobby: 2, game: s.name === 'Survival' ? 5 : 3, alone: 2 };
+  svLink = new ClaveAgent.SampleLink(m.servers.filter(x => x.role !== 'proxy').map(x => ({ name: x.name, version: String(x.ver).split(' ')[0], port: port(x) || 25565, ramMB: x.mem * 1024, icon: null, status: x.state === 'stopped' ? 'offline' : 'online', crowd: crowd[x.role] ?? 2 })));
+  svLink.on('status_change', e => { const x = m.servers.find(y => y.name === e.server); if (x) { x.state = e.status === 'online' ? 'running' : 'stopped'; save(); drawOverview(); drawServers(); } });
+  sv = new ServerView($('#sv'), svLink, { onBack: () => { location.hash = 'servers'; } });
+  svLink.on('state', st => { if (st === 'online') sv.openServer(s.name); });
+  svLink.connect();
+  location.hash = 'detail';
+}
+$('aside nav').addEventListener('click', () => { svLink?.close(); svLink = null; });
+
 function all() { drawOverview(); drawServers(); drawNetwork(); drawBackups(); drawMachine(); if (!$('#resources').hidden || !$('#restbody').childElementCount) drawResources(); }
 tick(); all(); tabs('overview', id => { if (id === 'resources') drawResources(); });
 setInterval(tick, 3000);

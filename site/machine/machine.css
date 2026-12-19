@@ -5,7 +5,7 @@ code { font-family: var(--mono); font-size: .95rem; overflow-wrap: anywhere; }
 .card h2 { margin-bottom: .6rem; }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; }
 .head a { color: var(--forest); font-weight: 600; }
-.chip { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .3rem; border-radius: 7px; background: var(--leaf); color: #fff; font-weight: 700; font-size: .95rem; }
+.kind { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .3rem; border-radius: 7px; background: var(--leaf); color: #fff; font-weight: 700; font-size: .95rem; }
 .facts { margin: .6rem 0 0; }
 .facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; padding: .45rem 0; border-top: 1px solid var(--line); }
 .facts dt { color: var(--soft); }
