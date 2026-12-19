@@ -2,6 +2,8 @@
 // its overview with graphs, console, players (with a Minecraft-style inventory) and settings.
 // Works on any ClaveAgent link: the real agent or the sample one. Needs app.js, mcinv.js.
 (() => {
+  // the game's own heart and food sprites (newest version; they have looked the same for years)
+  const HUD = 'https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@26.3/assets/minecraft/textures/gui/sprites/hud/';
   const fmtUp = ms => { if (ms == null) return ''; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`; };
   const speed = tps => tps == null ? null : tps >= 19.5 ? ['Full speed', 'ok'] : tps >= 15 ? ['A little slow', 'warn'] : ['Slow', 'bad'];
   const GAMEMODES = ['Survival', 'Creative', 'Adventure', 'Spectator'];
@@ -20,6 +22,7 @@
     onMsg(type, msg) {
       if (type === 'error') toast(msg.error);
       if (type === 'player_detail' && this.player && msg.uuid === this.player.uuid) this.drawPlayer(msg.data);
+      if (type === 'vitals_set' && this.player && msg.uuid === this.player.uuid) { toast(`${this.player.name}: ${[msg.health != null && 'health', msg.food != null && 'food'].filter(Boolean).join(' and ')} filled`); this.link.send({ type: 'get_player', server: msg.server, uuid: msg.uuid }); }
       if (!this.root.isConnected) return;
       if (this.open) {
         if (type === 'console' && msg.server === this.open) return this.addLine(msg.line);
@@ -189,8 +192,14 @@
       const d = $('#svPlayer'), p = this.player, L = this.link; if (!d || !p) return;
       const s = L.servers.get(this.open), running = s && s.status === 'online', act = running && L.can(this.open, 'console'), f = data.flags || {};
       const cmd = async (text, confirmText) => { if (confirmText && !await ask(confirmText[0], confirmText[1], confirmText[2])) return; L.send({ type: 'command', server: this.open, text }); toast(`Sent: ${text}`); setTimeout(() => { if (this.player === p) L.send({ type: 'get_player', server: this.open, uuid: p.uuid }); }, 900); };
-      const bar = (k, v, max, cls, c, b) => el('div', { className: 'vital' }, el('div', { className: 'vh' }, el('span', { textContent: k }), el('b', { textContent: `${Math.round(v * 10) / 10} of ${max}` })),
-        el('div', { className: 'vr' }, el('span', { className: 'meter' }, el('i', { className: cls, style: `width:${Math.max(0, Math.min(100, v / max * 100))}%` })), el('button', { type: 'button', textContent: b, disabled: !(act && p.online), onclick: () => { cmd(c); setTimeout(() => cmd('save-all'), 500); } })));
+      // health and food as the game draws them: hearts fill from the left, food from the right
+      const canFill = L.can(this.open, 'admin');
+      const icon = (layers, cls) => el('span', { className: 'hud-i ' + cls }, ...layers.map(u => el('img', { src: HUD + u + '.png', alt: '', width: 9, height: 9, draggable: false })));
+      const hearts = (v, max) => { const n = Math.ceil(max / 2), rows = []; for (let r = 0; r * 10 < n; r++) rows.push(el('span', { className: 'hud-row' }, ...Array.from({ length: Math.min(10, n - r * 10) }, (_, j) => { const i = r * 10 + j; return icon(['heart/container', ...(v >= i * 2 + 2 ? ['heart/full'] : v > i * 2 ? ['heart/half'] : [])], 'heart'); }))); return el('span', { className: 'hud' }, ...rows.reverse()); };
+      const food = v => el('span', { className: 'hud food' }, el('span', { className: 'hud-row' }, ...Array.from({ length: 10 }, (_, k) => { const i = 9 - k; return icon(['food_empty', ...(v >= i * 2 + 2 ? ['food_full'] : v > i * 2 ? ['food_half'] : [])], 'shank'); })));
+      const vital = (k, v, max, drawn, what, b) => el('div', { className: 'vital' }, el('div', { className: 'vh' }, el('span', { textContent: k }), el('b', { textContent: `${Math.round(v * 10) / 10} of ${max}` })),
+        el('div', { className: 'vr' }, el('span', { role: 'img', ariaLabel: `${k}: ${Math.round(v * 10) / 10} of ${max}` }, drawn), canFill ? el('button', { type: 'button', textContent: b, disabled: v >= max, title: v >= max ? 'Already full' : '', onclick: () => L.send({ type: 'set_vitals', server: this.open, uuid: p.uuid, [what]: true }) }) : ''));
+      const hp = data.health ?? 0, hpMax = Math.max(20, Math.ceil(hp));
       const rows = [];
       if (data.hasData) rows.push(['Where', `${pos(data.pos)} in the ${dim(data.dimension)}`], ['Last death', data.death ? `${pos(data.death.pos)} in the ${dim(data.death.dimension)}` : 'Never'], ['Experience', `Level ${data.xpLevel ?? 0}`], ['Game mode', GAMEMODES[data.gameMode] || String(data.gameMode ?? 'Unknown')]);
       if (data.stats) rows.push(['Played', `${(data.stats.playTimeTicks / 72000).toFixed(1)} hours`], ['Deaths', data.stats.deaths], ['Mobs killed', data.stats.mobKills], ['Players killed', data.stats.playerKills], ['Walked', `${(data.stats.walkCm / 100000).toFixed(1)} km`], ['Jumps', data.stats.jumps]);
@@ -203,7 +212,8 @@
             data.hasData ? invBox : el('p', { className: 'muted', textContent: 'No saved data for this player yet. It appears after their first autosave.' }),
             data.hasData ? el('p', { className: 'muted small', textContent: 'As of the last save. Point at an item for its details; open shulker boxes and other containers.' }) : ''),
           el('div', { className: 'pside' },
-            data.hasData && (data.health != null || data.food != null) ? el('div', {}, bar('Health', data.health ?? 0, Math.max(20, Math.ceil(data.health ?? 0)), 'hp', `effect give ${p.name} minecraft:instant_health 1 10 true`, 'Heal'), bar('Hunger', data.food ?? 0, 20, 'food', `effect give ${p.name} minecraft:saturation 1 10 true`, 'Feed')) : '',
+            data.hasData && (data.health != null || data.food != null) ? el('div', { className: 'vitals' }, vital('Health', hp, hpMax, hearts(hp, hpMax), 'health', 'Heal'), vital('Hunger', data.food ?? 0, 20, food(data.food ?? 0), 'food', 'Feed'),
+              canFill ? el('p', { className: 'muted small', textContent: p.online ? 'Works straight away in the game.' : 'Offline: their save file is changed, so it shows when they next join.' }) : '') : '',
             el('dl', { className: 'facts' }, ...rows.map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })))),
             act ? el('div', { className: 'act' },
               el('button', { type: 'button', textContent: 'Refresh', onclick: () => { cmd('save-all'); } }),

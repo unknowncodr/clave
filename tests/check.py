@@ -188,6 +188,18 @@ with sync_playwright() as pw:
     p.wait_for_timeout(800)
     check(p.locator("#svPlayer .mc-slot").count() == 46, "the player's inventory does not have all its slots")
     p.keyboard.press("Escape")
+    # an offline player can be healed and fed: the agent changes their save file
+    p.locator("#sv .sv-tabs button", has_text="Players").click()
+    p.locator("#sv .sv-seg button", has_text="Have played").click()
+    p.locator("#sv .chip").first.click()
+    p.wait_for_timeout(800)
+    check(p.locator("#svPlayer .hud .hud-i").count() == 20, "health and food are not drawn as ten hearts and ten shanks")
+    p.locator("#svPlayer button", has_text="Heal").click()
+    p.wait_for_timeout(600)
+    p.locator("#svPlayer button", has_text="Feed").click()
+    p.wait_for_timeout(600)
+    check(p.inner_text("#svPlayer .vitals").count("20 of 20") == 2, "healing and feeding an offline player does not work")
+    p.keyboard.press("Escape")
 
     # catrack: a wrong key is refused, the right one shows the servers, and a command reaches the console
     agent = subprocess.Popen(["node", str(pathlib.Path(__file__).with_name("mock-agent.js"))], stdout=subprocess.PIPE, text=True)

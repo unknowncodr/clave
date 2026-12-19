@@ -117,7 +117,16 @@
           case 'set_ram': if (s) { s.ramMB = msg.ramMB; this.sendList(); } break;
           case 'set_port': if (s) { s.port = msg.port; this.sendList(); } break;
           case 'get_players': this.receive({ type: 'known_players', server: msg.server, players: ClaveSamples.players }); break;
-          case 'get_player': { const i = ClaveSamples.players.findIndex(p => p.uuid === msg.uuid); this.receive({ type: 'player_detail', server: msg.server, uuid: msg.uuid, data: ClaveSamples.player(msg.uuid, Math.max(0, i)) }); break; }
+          case 'get_player': { const i = ClaveSamples.players.findIndex(p => p.uuid === msg.uuid); this.receive({ type: 'player_detail', server: msg.server, uuid: msg.uuid, data: { ...ClaveSamples.player(msg.uuid, Math.max(0, i)), ...(this.vitals?.get(msg.server + '|' + msg.uuid) || {}) } }); break; }
+          case 'set_vitals': {
+            // like the real agent: the save file is changed, so offline players count too
+            this.vitals ||= new Map();
+            const k = msg.server + '|' + msg.uuid, v = { ...(this.vitals.get(k) || {}) }, name = ClaveSamples.players.find(p => p.uuid === msg.uuid)?.name;
+            if (msg.health) v.health = 20; if (msg.food) v.food = 20;
+            this.vitals.set(k, v);
+            if (s?.status === 'online' && name) { if (msg.health) this.line(s.name, `Applied effect Instant Health to ${name}`); if (msg.food) this.line(s.name, `Applied effect Saturation to ${name}`); }
+            this.receive({ type: 'vitals_set', server: msg.server, uuid: msg.uuid, ...v }); break;
+          }
           default: err(`Unknown message type: ${msg.type}`);
         }
       }, 120);

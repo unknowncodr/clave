@@ -72,8 +72,16 @@
 .vital { margin-bottom: .8rem; }
 .vh { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: .3rem; }
 .vr { display: flex; align-items: center; gap: .6rem; }
-.vr .meter { flex: 1; height: 12px; }
-.vr .meter i.hp { background: #c0392b; } .vr .meter i.food { background: #c98b3b; }
+/* hearts and food: 9 px sprites drawn 8 px apart, as in the game, at twice the size */
+.vr { justify-content: space-between; }
+.hud { display: inline-grid; gap: 2px; }
+.hud.food { justify-items: end; }
+.hud-row { display: flex; height: 18px; }
+.hud-i { position: relative; width: 16px; height: 18px; flex: none; }
+.hud-i:last-child { width: 18px; }
+.hud-i img { position: absolute; inset: 0; width: 18px; height: 18px; image-rendering: pixelated; user-select: none; }
+.vitals > p { margin: -.2rem 0 .6rem; }
+@media (max-width: 420px) { .hud-i { width: 13px; height: 14px; } .hud-i:last-child { width: 14px; } .hud-i img { width: 14px; height: 14px; } .hud-row { height: 14px; } }
 .vr button { min-height: 36px; padding: .2rem .8rem; }
 .pside .facts { margin: .4rem 0 0; }
 .pside .facts div { display: grid; grid-template-columns: 8rem 1fr; gap: .8rem; padding: .4rem 0; border-top: 1px solid var(--line); }
