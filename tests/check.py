@@ -81,7 +81,19 @@ with sync_playwright() as pw:
     # setup: choose, get warned, and carry the choice into the panel
     p = page(1440, 810)
     p.goto(BASE + "setup/")
-    p.fill("[name=name]", "Check event")
+    p.evaluate("localStorage.removeItem('clave-setup')")
+    p.reload()
+    # step 1: Next waits for a choice; a column opens its panel, where the event gets its name
+    check(p.is_disabled("#next"), "Next works before an event is chosen")
+    p.click(".ev-col[data-k=own]")
+    p.fill("#ev-info [name=name]", "Check event")
+    p.click("#ev-info .ev-use")
+    try:
+        p.wait_for_function("document.querySelector('#ev-info').hidden", timeout=3000)
+    except Exception:
+        check(False, "choosing does not close the event panel")
+    check(p.is_enabled("#next"), "Next does not work after choosing an event")
+    check(p.evaluate("document.querySelector('.ev-col.chosen')?.dataset.k") == "own", "the chosen event is not marked")
     p.click("nav a[href='#software']")
     p.locator("#kinds .card", has_text="Fabric").first.click()
     p.select_option("#version", "1.21.1")
@@ -112,6 +124,10 @@ with sync_playwright() as pw:
     p.goto(BASE + "request/#rehearsal")
     p.reload()
     check(p.evaluate("document.querySelectorAll('.dots rect.lucky.in').length") == 0, "the lucky leaf fills before the server is ready")
+    p.goto(BASE + "setup/#event")
+    p.reload()
+    p.click("#back")
+    p.wait_for_url("**/account/")
     p.goto(BASE + "setup/#review")
     p.click("text=See it in the draft panel")
     check("Check event" in p.inner_text(".bar"), "the panel does not show the setup")

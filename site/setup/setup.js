@@ -175,7 +175,7 @@ function update() {
   $('#checkhead').textContent = c.length ? 'Before the event' : 'Nothing stands out';
   $('#checks').replaceChildren(...c.sort((x, y) => !!y[2] - !!x[2]).map(([t, step, bad]) => el('li', { className: bad ? 'warn' : '' }, el('span', { textContent: t }), el('a', { href: '#' + step, textContent: 'Look', ariaLabel: 'Look at: ' + t }))));
   // the list on the left shows what is chosen
-  const side = { event: s.name || (presets[s.preset] || presets.own)[0], software: full(s), size: `${s.players} players, ${many(s.days, 'day')}`, location: s.city, world: `${s.world === 'own' ? 'My own' : 'New'}, ${s.border.toLocaleString('en-GB')} wide`, extras: s.extras.length ? `${s.extras.length} chosen` : 'None', review: serious ? `${many(serious, 'thing')} to look at` : 'Ready' };
+  const side = { event: s.name || (presets[s.preset] || [''])[0], software: full(s), size: `${s.players} players, ${many(s.days, 'day')}`, location: s.city, world: `${s.world === 'own' ? 'My own' : 'New'}, ${s.border.toLocaleString('en-GB')} wide`, extras: s.extras.length ? `${s.extras.length} chosen` : 'None', review: serious ? `${many(serious, 'thing')} to look at` : 'Ready' };
   $$('nav a').forEach(a => { a.querySelector('small').textContent = side[a.hash.slice(1)]; });
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window: the choices just aren't remembered */ }
 }
@@ -183,7 +183,7 @@ function update() {
 f.addEventListener('input', e => {
   if (e.target.name === 'preset') write(presets[e.target.value][2]);
   if (e.target.name === 'software') versions();
-  update();
+  update(); gate();
 });
 f.addEventListener('submit', e => e.preventDefault());
 
@@ -194,10 +194,13 @@ function route() {
   const id = now(), i = ids.indexOf(id);
   $$('main section').forEach(s => { s.hidden = s.id !== id; });
   $$('nav a').forEach(a => { const on = a.hash === '#' + id; on ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); if (on) a.parentNode.scrollLeft = a.offsetLeft - 40; });
-  $('#back').disabled = !i; $('#next').hidden = i === ids.length - 1; $('#where').textContent = `${i + 1} of ${ids.length}`;
+  document.body.classList.toggle('on-event', id === 'event'); gate(); $('#next').hidden = i === ids.length - 1; $('#where').textContent = `${i + 1} of ${ids.length}`;
   document.title = `${document.getElementById(id).dataset.title}: Clave`; scrollTo(0, 0); $('main').scrollTop = 0;
 }
+// step 1 waits for a kind of event; Back from step 1 goes to Your events
+const gate = () => { $('#next').disabled = now() === 'event' && !f.elements.preset.value; };
 const go = d => {
+  if (d < 0 && !ids.indexOf(now())) { location.href = '../account/'; return; }
   const bad = d > 0 && [...document.getElementById(now()).querySelectorAll('input')].find(e => !e.checkValidity());
   if (bad) return bad.reportValidity();
   location.hash = ids[ids.indexOf(now()) + d];
@@ -216,11 +219,11 @@ $('#send').onclick = () => {
   try { localStorage.setItem('clave-request', JSON.stringify({ setup: read(), sent: Date.now(), notes: [] })); } catch { /* private window: the request page shows a sample */ }
   location.href = '../request/#sent';
 };
-$('#reset').onclick =() => { f.reset(); start({ preset: 'own', ...presets.own[2] }); location.hash = 'event'; toast('Back to the start'); };
+$('#reset').onclick =() => { f.reset(); start({ ...presets.own[2] }); location.hash = 'event'; toast('Back to the start'); };
 
 function start(s) { f.elements.software.value = 'Paper'; f.elements.city.value = 'Helsinki'; versions(); write(s); update(); }
 let saved = null;
 try { saved = JSON.parse(new URLSearchParams(location.search).get('s') || localStorage.getItem(KEY)); } catch { /* a broken link or old save: start fresh */ }
-start(saved && typeof saved === 'object' ? saved : { preset: 'own', ...presets.own[2] });
+start(saved && typeof saved === 'object' ? saved : { ...presets.own[2] });
 if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 route();

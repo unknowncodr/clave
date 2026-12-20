@@ -8,6 +8,7 @@
 <link rel="icon" href="../favicon.svg?v=9a9aaae1" type="image/svg+xml">
 <link rel="stylesheet" href="../panel/panel.css?v=953adc9b">
 <link rel="stylesheet" href="setup.css?v=2b62e1a2">
+<link rel="stylesheet" href="event.css?v=ec0d07c1">
 </head>
 <body>
 <aside>
@@ -21,10 +22,15 @@
 <main>
 <form id="f" autocomplete="off">
   <section id="event" data-title="What are you running?">
-    <h1>What are you running?</h1>
-    <p class="muted">Pick the closest one and we fill in a starting point. You can change everything after. Want to build several servers yourself? <a href="../machine/">Rent a whole machine instead</a>.</p>
-    <label class="name"><span>Event name</span><input name="name" maxlength="40" placeholder="Sample event"></label>
-    <div class="cards five" id="presets"></div>
+    <h1 class="ev-plain">What are you running?</h1>
+    <div class="ev-stage">
+      <canvas class="ev-canvas" aria-hidden="true"></canvas>
+      <h1 class="ev-title" aria-label="Clave: What are you running?"><span class="ev-brand"><svg class="ev-mark" viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg><span class="ev-word">clave</span></span><span>What are you running?</span></h1>
+      <div class="ev-cols"><p class="ev-wait">Loading the scenes. They need an internet connection.</p></div>
+      <div id="ev-info" class="ev-info" role="dialog" aria-labelledby="ev-it" hidden></div>
+    </div>
+    <label class="name" hidden><span>Event name</span><input name="name" maxlength="40" placeholder="Sample event"></label>
+    <div class="cards five" id="presets" hidden></div>
   </section>
 
   <section id="software" data-title="Server software">
@@ -119,6 +125,7 @@
 <div id="toast" role="status"></div>
 <script src="globe-land.js?v=313a05d4"></script>
 <script src="globe.js?v=7367cbfa"></script>
-<script src="setup.js?v=0d9c9bdc"></script>
+<script src="setup.js?v=954a72db"></script>
+<script type="module" src="event-scenes.js?v=798503f3" onerror="document.body.classList.add('ev-off')"></script>
 </body>
 </html>
