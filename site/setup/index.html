@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../panel/panel.css?v=953adc9b">
 <link rel="stylesheet" href="setup.css?v=2b62e1a2">
 <link rel="stylesheet" href="event.css?v=6348f5fa">
+<link rel="stylesheet" href="software.css?v=755d46ad">
 </head>
 <body>
 <aside>
@@ -34,8 +35,14 @@
   </section>
 
   <section id="software" data-title="Server software">
-    <h1>Choose the server software</h1>
-    <p class="muted">This decides whether you run plugins or mods, and what players need to install.</p>
+    <h1 class="sw-plain">Choose the server software</h1>
+    <p class="muted sw-plain">This decides whether you run plugins or mods, and what players need to install.</p>
+    <div class="sw-stage">
+      <h1 class="sw-title" aria-label="Clave: Choose the server software"><span class="ev-brand"><svg class="ev-mark sw-mark" viewBox="0 0 20 20" shape-rendering="crispEdges" fill-rule="evenodd" aria-hidden="true"><path d="M4 0L9 0L9 2L11 2L11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L18 9L18 14L17 14L17 15L16 15L16 16L12 16L12 14L11 14L11 17L12 17L12 18L14 18L14 20L10 20L10 19L9 19L9 14L8 14L8 16L4 16L4 15L3 15L3 14L2 14L2 9L4 9L4 7L2 7L2 2L3 2L3 1L4 1ZM8 4L7 4L7 5L6 5L6 11L7 11L7 12L13 12L13 11L14 11L14 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4Z"/><path class="lucky" d="M11 0L16 0L16 1L17 1L17 2L18 2L18 7L16 7L16 9L12 9L12 10L9 10L9 9L8 9L8 7L9 7L9 6L12 6L12 7L14 7L14 5L13 5L13 4L10 4L10 2L11 2Z"/></svg><span class="ev-word">clave</span></span><span>Choose the server software</span></h1>
+      <p class="sw-wait">Loading the scene. It needs an internet connection.</p>
+      <div class="sw-tags" role="radiogroup" aria-label="Server software"></div>
+    </div>
+    <div class="sw-panel" aria-live="polite"><div class="sw-about"></div></div>
     <div class="cards four" id="kinds">
   <div class="under">
         <label><span>Minecraft version</span><select name="version" id="version"></select></label>
@@ -125,7 +132,7 @@
 <div id="toast" role="status"></div>
 <script src="globe-land.js?v=313a05d4"></script>
 <script src="globe.js?v=7367cbfa"></script>
-<script src="setup.js?v=954a72db"></script>
-<script type="module" src="event-scenes.js?v=798503f3" onerror="document.body.classList.add('ev-off')"></script>
+<script src="setup.js?v=f01581db"></script>
+<script type="module" src="event-scenes.js?v=94975d22" onerror="document.body.classList.add('ev-off')"></script>
 </body>
 </html>

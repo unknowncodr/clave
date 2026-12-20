@@ -1,7 +1,8 @@
-// Step 1 of the setup: five live Minecraft scenes, one per kind of event, drawn in the browser with Three.js.
+// Steps 1 and 2 of the setup: five live Minecraft scenes, one per kind of event, and a courtyard with the server software on pedestals, drawn in the browser with Three.js.
 // Blocks, textures, Steve and the items are the game's own files, read at runtime from public copies:
 // vanilla 1.21.4 from github.com/InventivetalentDev/minecraft-assets, and Create, Botania and Ars Nouveau from their own repositories.
-// Nothing here talks to a Clave server. Press S on step 1 to switch the shader look off and on.
+// The Folia, Fabric and NeoForge logos come from those projects' own repositories.
+// Nothing here talks to a Clave server. Press S on step 1 or 2 to switch the shader look off and on.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 /* ================= Minecraft renderer =================
    Reads the game's own model files and textures, and lights them the way the game does:
@@ -694,6 +695,7 @@ let last = 0, clock = 0, slow = 0, reel = null, loading = null;
 function draw(now) {
   requestAnimationFrame(draw); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
   if (step.hidden) return; loading ??= load(); // nothing to draw on the other steps
+  if (canvas.parentNode !== pit) { pit.prepend(canvas); size = [0, 0]; } // step 2 borrows the same canvas
   if (!still.matches) clock += dt; const t = clock + 3, box = pit.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(box.height), areas = [];
   if (!W || !H) return;
   if (size[0] !== W || size[1] !== H || size[2] !== ratio) { gl.setPixelRatio(ratio); gl.setSize(W, H, false); size = [W, H, ratio]; reel?.dispose(); reel = null; }
@@ -744,3 +746,158 @@ function load() {
     gl.compile(s.scene, s.eye); stages[k] = s; cols[k].classList.add('live'); } catch (e) { console.error(k, e); cols[k].classList.add('failed'); cols[k].querySelector('.ev-load').textContent = 'The scene needs an internet connection'; } }));
 }
 if (gl) requestAnimationFrame(draw);
+/* ================= The software courtyard =================
+   Seven pedestals in an arc, each holding a game block that stands for one server software. */
+const SW = [ // key, the block on top, how to draw it
+  ['Paper', 'item/paper', 'item'],
+  ['Folia', { url: 'PaperMC/website@main/src/assets/brand/folia.svg', size: 24 }, 'logo'],
+  ['Fabric', { url: 'FabricMC/fabricmc.net@main/assets/logo.png' }, 'logo'],
+  ['Forge', 'block/anvil', 'block'],
+  ['NeoForge', { url: 'neoforged/NeoForge@26.4.x/src/main/resources/assets/neoforge/textures/gui/sprites/icon/neo_logo.png' }, 'logo'],
+  ['Vanilla', 'block/grass_block', 'grass'],
+  ['Other', 'block/command_block', 'block'],
+];
+/* a software's own logo, from its own repository, pressed into a pixel icon like the game's items */
+const logo = memo(o => counted((async () => {
+  const img = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('missing logo ' + o.url)); i.src = 'https://cdn.jsdelivr.net/gh/' + o.url; });
+  let w = img.naturalWidth || 256, h = img.naturalHeight || 256, src = img, sx = 0, sw = w;
+  if (o.size) { // a drawing: draw it big, keep only the first shape if asked (the anvil, not the word), then make it small
+    const k = 512 / Math.max(w, h), big = document.createElement('canvas'); big.width = Math.round(w * k); big.height = Math.round(h * k); const x = big.getContext('2d'); x.drawImage(img, 0, 0, big.width, big.height);
+    if (o.first) { const a = x.getImageData(0, 0, big.width, big.height).data, col = c => { for (let y = 0; y < big.height; y++) if (a[(y * big.width + c) * 4 + 3] > 20) return true; return false; }; let c = 0; while (c < big.width && !col(c)) c++; sx = c; while (c < big.width && col(c)) c++; sw = c - sx; }
+    else sw = big.width;
+    src = big; h = big.height; const s = o.size / Math.max(sw, h); w = Math.max(1, Math.round(sw * s)); h = Math.max(1, Math.round(h * s));
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = !!o.size;
+  x.drawImage(src, sx, 0, o.size ? sw : w, o.size ? src.height : h, 0, 0, w, h);
+  const px = x.getImageData(0, 0, w, h); for (let i = 3; i < px.data.length; i += 4) px.data[i] = px.data[i] > 110 ? 255 : 0; x.putImageData(px, 0, 0); // hard pixel edges, as in the game
+  const t = new THREE.CanvasTexture(c); t.flipY = false; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  return { id: 'logo/' + o.url, t, img: c, w, h, d: px.data, anim: { n: 1, time: 1, order: [], uniform: { value: new THREE.Vector2(0, 1) } } };
+})()));
+async function logoItem(env, o, lit) {
+  const t = await logo(o), { w, h, d } = t, n = Math.max(w, h), b = new Bag(), on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 25, z = Math.max(.5 / n, .025), W = four(WHITE), L = four([1, 0]);
+  const P = (x, y, s) => [(x - w / 2) / n, (h / 2 - y) / n, s], U = (x, y) => [x / w, y / h];
+  b.quad([P(0, 0, z), P(0, h, z), P(w, h, z), P(w, 0, z)], [U(0, 0), U(0, h), U(w, h), U(w, 0)], W, L, [0, 0, 1]); b.quad([P(w, 0, -z), P(w, h, -z), P(0, h, -z), P(0, 0, -z)], [U(w, 0), U(w, h), U(0, h), U(0, 0)], W, L, [0, 0, -1]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(x, y)) {
+    const uv = four(U(x + .5, y + .5));
+    if (!on(x - 1, y)) b.quad([P(x, y, -z), P(x, y + 1, -z), P(x, y + 1, z), P(x, y, z)], uv, W, L, [-1, 0, 0]);
+    if (!on(x + 1, y)) b.quad([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, -z), P(x + 1, y, -z)], uv, W, L, [1, 0, 0]);
+    if (!on(x, y - 1)) b.quad([P(x, y, -z), P(x, y, z), P(x + 1, y, z), P(x + 1, y, -z)], uv, W, L, [0, 1, 0]);
+    if (!on(x, y + 1)) b.quad([P(x, y + 1, z), P(x, y + 1, -z), P(x + 1, y + 1, -z), P(x + 1, y + 1, z)], uv, W, L, [0, -1, 0]);
+  }
+  const g = new THREE.Group(); g.add(new THREE.Mesh(b.geometry(), material(env, t, { entity: true, lit, clear: true }))); return g;
+}
+async function court() {
+  const s = await stage({ fog: 0xF3CFA0, high: 0x6F9CE6, fogAt: [26, 85], sky: [1, 1, .97], clouds: { y: 30, seed: 40 }, sun: [-.75, .42, .35], sunCol: [3.3, 2.3, 1.3], air: [.5, .58, .82], haze: .0035, box: 17 }), w = new World(s.env, { grass: 0x79C05A, leaf: 0x59AE30 });
+  /* the yard: worn stone in the middle, grass around it */
+  for (let x = -16; x <= 16; x++) for (let z = -22; z <= 7; z++) {
+    const yard = Math.abs(x) <= 10 && z >= -12 && z <= 3;
+    w.set(x, -1, z, yard ? pick(['stone_bricks', 'stone_bricks', 'stone_bricks', 'mossy_stone_bricks', 'cracked_stone_bricks', 'polished_andesite'], x, z) : 'grass_block');
+    if (!yard) w.set(x, -2, z, 'dirt');
+  }
+  for (let x = -2; x <= 1; x++) for (let z = -4; z <= 3; z++) w.set(x, -1, z, (x + z) % 2 ? 'polished_andesite' : 'chiseled_stone_bricks');
+  /* the wall behind, with its battlements, lanterns and a gate in the middle */
+  for (let x = -11; x <= 11; x++) {
+    const gate = Math.abs(x + .5) < 2;
+    for (let y = 0; y < 5; y++) if (!(gate && y < 3)) w.set(x, y, -13, pick(['stone_bricks', 'stone_bricks', 'mossy_stone_bricks', 'cracked_stone_bricks'], x, y));
+    if (x % 2 === 0) w.set(x, 5, -13, 'stone_bricks');
+    if (x % 4 === 2 && !gate) w.set(x, 3, -12, 'lantern');
+  }
+  for (const x of [-11, 11]) for (let z = -12; z <= -8; z++) for (let y = 0; y < 4; y++) w.set(x, y, z, pick(['stone_bricks', 'mossy_stone_bricks'], x, y, z));
+  for (const [x, z, k, h] of [[-8, -17, 'oak', 6], [-2, -19, 'birch', 7], [5, -17, 'oak', 6], [10, -19, 'oak', 7], [-13, -16, 'birch', 6], [14, -6, 'oak', 5], [-14, -4, 'oak', 5]]) tree(w, x, 0, z, k, h);
+  plants(w, ['short_grass', 'short_grass', 'short_grass', 'poppy', 'dandelion', 'oxeye_daisy', 'cornflower'], 170, (a, b) => { const x = Math.round(a * 32 - 16), z = Math.round(b * 29 - 22); return Math.abs(x) <= 10 && z >= -12 && z <= 3 ? [0, 99, 0] : [x, 0, z]; });
+  /* the pedestals: closer at the ends, so they make an arc */
+  const at = SW.map((_, i) => { const d = i - 3; return [d * 2, Math.round(-7.5 + d * d * .26)]; });
+  at.forEach(([x, z], i) => { w.set(x, 0, z, 'chiseled_stone_bricks').set(x, 1, z, 'polished_andesite'); if (i < 6) w.set(x + 1, 0, Math.round((z + at[i + 1][1]) / 2) + 1, i % 2 ? 'lantern' : null); });
+  w.set(-6, 0, 2, 'barrel').set(-6, 1, 2, 'lantern').set(6, 0, 2, 'crafting_table').set(7, 0, 1, 'chest');
+  s.add(await w.mesh());
+  for (const [x, z, yaw] of [[-4.5, -12.45, 0], [3.5, -12.45, 0]]) s.add(await banner(s.env, { at: [x + .5, 3.6, z], yaw, colour: 'green', marks: [], wall: true, lit: [1, .1] }));
+  /* the seven things, each turning slowly on its pedestal */
+  const picks = await Promise.all(SW.map(async ([k, id, how], i) => {
+    const [x, z] = at[i], g = new THREE.Group(), lit = [1, .15];
+    const m = how === 'logo' ? await logoItem(s.env, id, lit) : how === 'item' ? await item(s.env, id, { lit }) : await prop(s.env, id, { lit, tint: how === 'leaf' ? hex(0x59AE30) : how === 'grass' ? hex(0x79C05A) : undefined });
+    m.scale.setScalar(how === 'logo' ? 1.55 : how === 'item' ? 1.35 : .8); g.rotation.y = i * .9 + .5; g.add(m); g.home = new V3(x + .5, 2.72, z + .5); g.position.copy(g.home); g.key = k; g.lift = 0; s.add(g); return g;
+  }));
+  /* sparkles around the chosen one */
+  s.sel = picks[0];
+  s.add(await particles(['generic_0', 'generic_1', 'generic_2'], 40, () => { const a = Math.random() * 6.3, p = s.sel.home; return { x: p.x + Math.cos(a) * .55, y: p.y - .55, z: p.z + Math.sin(a) * .55, vx: 0, vy: .45 + Math.random() * .4, vz: 0, life: 1.6 + Math.random(), size: .06 + Math.random() * .06, shrink: true, wob: .15, tint: [.45, 1, .65] }; }, { add: true }));
+  const fire = (x, y, z) => particles(['flame'], 6, () => ({ x: x + r1(.08), y, z: z + r1(.08), vx: 0, vy: .12, vz: 0, life: .6 + Math.random() * .4, size: .07, shrink: true }), { add: true });
+  /* Steve at the side with a book, looking at whatever is pointed at */
+  const steve = await player(s.env, { right: 'writable_book', armour: { feet: 'leather' }, lit: [1, 0], yaw: .75, pose: { head: { r: [.12, 0, 0] }, rArm: { r: [-.55, 0, .1], bend: -1.2 }, lArm: { r: [.1, 0, -.08] } } });
+  steve.root.position.set(-8.6, 0, -1.2); s.add(steve);
+  let look = 0;
+  s.ticks.push((dt, t) => {
+    breathe(steve, t);
+    const aim = s.hover || s.sel, dx = aim.home.x - steve.root.position.x, dz = aim.home.z - steve.root.position.z, want = Math.max(-1.1, Math.min(1.1, Math.atan2(dx, dz) - steve.root.rotation.y));
+    look += (want - look) * Math.min(1, dt * 5); steve.parts.head.rotation.y = look; steve.parts.head.rotation.x = .12 + Math.sin(t * .6) * .04;
+    picks.forEach((g, i) => {
+      const up = g === s.hover ? 1 : g === s.sel ? .55 : 0; g.lift += (up - g.lift) * Math.min(1, dt * 6);
+      g.rotation.y += dt * (.5 + g.lift * 1.6); g.position.y = g.home.y + Math.sin(t * 1.8 + i * .9) * .07 + g.lift * .38; g.scale.setScalar(1 + g.lift * .12);
+    });
+  });
+  return Object.assign(s, { steve, picks, at, cam: { at: [0, 3.25, 5.9], look: [0, 2, -6.5], fov: 48 }, shots: [] });
+}
+/* ================= Step 2: the software on seven pedestals =================
+   Works with setup.js like step 1: choosing a pedestal ticks the hidden software radio, and setup.js keeps the version list, the note and the saving.
+   Borrows step 1's canvas and renderer, so the page has one WebGL context. The scene loads the first time step 2 is shown. */
+{
+  const WHAT = { Paper: 'paper', Folia: 'the Folia leaf', Fabric: 'the Fabric logo', Forge: 'an anvil', NeoForge: 'the NeoForge fox', Vanilla: 'a grass block', Other: 'a command block' };
+  const order = SW.map(x => x[0]), title = k => software[k].title || k, step = $('#software'), pit = $('.sw-stage'), tags = $('.sw-tags'), about = $('.sw-about');
+  let st = null, loading = null;
+  $('.sw-panel').append(...$('#kinds .under').children); // the version, the name for Something else and the note
+  tags.innerHTML = order.map(k => `<button type="button" role="radio" class="sw-tag" data-k="${k}" aria-checked="false"><span>${title(k)}</span></button>`).join('');
+  const tag = Object.fromEntries($$('.sw-tag').map(b => [b.dataset.k, b])), pickOf = k => st?.picks[order.indexOf(k)];
+  const picked = () => form.elements.software.value || 'Paper';
+  function choose(k) { const r = $(`#kinds input[value=${k}]`); r.checked = true; r.dispatchEvent(new Event('input', { bubbles: true })); mark(); }
+  function mark() {
+    const k = picked(), s = software[k];
+    for (const o of order) { tag[o].classList.toggle('on', o === k); tag[o].setAttribute('aria-checked', o === k); tag[o].tabIndex = o === k ? 0 : -1; }
+    if (st) st.sel = pickOf(k);
+    if (about.dataset.k === k) return; about.dataset.k = k;
+    about.innerHTML = `<p class="sw-kicker">On the pedestal: ${WHAT[k]}</p><h2>${title(k)}</h2><p class="sw-line">${s.text}</p><dl><div><dt>Runs</dt><dd>${s.runs}</dd></div><div><dt>Players</dt><dd>${s.join}</dd></div></dl>`;
+  }
+  for (const k of order) {
+    const b = tag[k];
+    b.onpointerenter = b.onfocus = () => { if (st) st.hover = pickOf(k); };
+    b.onpointerleave = b.onblur = () => { if (st && st.hover === pickOf(k)) st.hover = null; };
+    b.onclick = () => choose(k);
+    b.onkeydown = e => { const i = order.indexOf(k), d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (d) { e.preventDefault(); const n = order[(i + d + 7) % 7]; tag[n].focus(); choose(n); } };
+  }
+  form.addEventListener('input', mark); addEventListener('hashchange', mark); mark();
+
+  /* the scene, on the borrowed canvas */
+  const aim = new V3(), P = new V3();
+  function view(w, h) { // a narrow picture steps back so all seven fit
+    const eye = st.eye, c = st.cam, a = w / h, back = Math.max(0, 1.75 - a) * 8;
+    eye.aspect = a; eye.fov = c.fov; eye.position.set(c.at[0] + mouse.sx * .35, c.at[1] + back * .38 + mouse.sy * .15, c.at[2] + back);
+    aim.set(c.look[0] + mouse.sx * .12, c.look[1] - back * .05, c.look[2]); eye.lookAt(aim); eye.updateProjectionMatrix(); eye.updateMatrixWorld();
+  }
+  const screen = (x, y, z, w, h) => { P.set(x, y, z).project(st.eye); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
+  function place(w, h) { // each button covers its pedestal and the thing above it
+    order.forEach((k, i) => {
+      const [x, z] = st.at[i], [l] = screen(x - .25, 1, z + .5, w, h), [r] = screen(x + 1.25, 1, z + .5, w, h), [, top] = screen(x + .5, 3.5, z + .5, w, h), [, bot] = screen(x + .5, 0, z + 1, w, h), b = tag[k].style;
+      b.left = l + 'px'; b.width = (r - l) + 'px'; b.top = top + 'px'; b.height = (bot - top) + 'px';
+      const s = tag[k].firstChild, c = (l + r) / 2, half = s.offsetWidth / 2 + 8; s.style.setProperty('--dx', (Math.min(w - half, Math.max(half, c)) - c) + 'px'); // keep the name inside the picture
+    });
+  }
+  let last = 0, clock = 0, slow = 0, reel = null, size = [0, 0];
+  function draw(now) {
+    requestAnimationFrame(draw); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (step.hidden) return; loading ??= load(); if (!st) return;
+    if (canvas.parentNode !== pit) { pit.prepend(canvas); size = [0, 0]; }
+    if (!still.matches) clock += dt; const t = clock + 3, box = pit.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(box.height); if (!W || !H) return;
+    if (size[0] !== W || size[1] !== H || size[2] !== ratio) { gl.setPixelRatio(ratio); gl.setSize(W, H, false); size = [W, H, ratio]; reel?.dispose(); reel = null; }
+    mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05; playFrames(t); TIME.value = t;
+    st.tick(still.matches ? 0 : dt, t); view(W, H); place(W, H);
+    const area = { st, cam: st.eye, x: 0, y: 0, w: Math.round(W * ratio), h: Math.round(H * ratio) };
+    if (FX.value) { reel ??= new Film(canvas.width, canvas.height); reel.draw([area]); } else { gl.setRenderTarget(null); gl.setScissorTest(false); gl.setViewport(0, 0, W, H); gl.clear(); pointScale.value = area.h / 2; gl.render(st.scene, st.eye); }
+    slow = document.hidden || dt < .022 ? Math.max(0, slow - 1) : slow + 1; if (slow > 90) { slow = 0; if (ratio > .75) ratio = Math.max(.75, ratio - .25); else FX.value = 0; }
+  }
+  addEventListener('keydown', e => { if (!step.hidden && e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) FX.value = FX.value ? 0 : 1; });
+  function load() {
+    return court().then(s => { s.tick(0, 3); s.env.shadowMap.value = noShadow(); s.eye = new THREE.PerspectiveCamera(46, 1, .1, 400); s.eye.layers.enable(1);
+      s.scene.traverse(o => { if (o.material && (o.material.transparent || !o.material.depthWrite)) o.layers.set(1); }); // see-through things cast no shadow
+      gl.compile(s.scene, s.eye); st = s; mark(); pit.classList.add('live'); })
+      .catch(e => { console.error(e); pit.classList.add('failed'); $('.sw-wait').textContent = 'The scene needs an internet connection. You can still choose below.'; });
+  }
+  if (gl) requestAnimationFrame(draw); else pit.classList.add('flat');
+}

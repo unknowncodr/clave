@@ -194,7 +194,7 @@ function route() {
   const id = now(), i = ids.indexOf(id);
   $$('main section').forEach(s => { s.hidden = s.id !== id; });
   $$('nav a').forEach(a => { const on = a.hash === '#' + id; on ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); if (on) a.parentNode.scrollLeft = a.offsetLeft - 40; });
-  document.body.classList.toggle('on-event', id === 'event'); gate(); $('#next').hidden = i === ids.length - 1; $('#where').textContent = `${i + 1} of ${ids.length}`;
+  document.body.classList.toggle('on-event', id === 'event'); document.body.classList.toggle('on-sw', id === 'software'); gate(); $('#next').hidden = i === ids.length - 1; $('#where').textContent = `${i + 1} of ${ids.length}`;
   document.title = `${document.getElementById(id).dataset.title}: Clave`; scrollTo(0, 0); $('main').scrollTop = 0;
 }
 // step 1 waits for a kind of event; Back from step 1 goes to Your events
