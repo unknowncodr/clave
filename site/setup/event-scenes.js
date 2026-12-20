@@ -723,7 +723,7 @@ async function snap(key) {
   const c = document.createElement('canvas'), x = c.getContext('2d'), d = new ImageData(w, h); c.width = w; c.height = h; for (let y = 0; y < h; y++) d.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); for (let i = 3; i < d.data.length; i += 4) d.data[i] = 255; x.putImageData(d, 0, 0); return c.toDataURL('image/png');
 }
 
-/* ---- the black panel: about the event, two pictures, the name and Choose ---- */
+/* ---- the white panel: about the event, two pictures, the name and Choose ---- */
 const info = $('#ev-info'), name = $('#event .name'); let open = null;
 function show(k) {
   if (open) cols[open].classList.remove('open'); open = k; const p = KINDS[k], st = stages[k]; cols[k].classList.add('open'); list.classList.add('reading');

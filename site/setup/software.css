@@ -1,50 +1,50 @@
-/* Step 2 of the setup, "Choose the server software": one live courtyard with the software on seven pedestals, and a black panel on the right.
+/* Step 2 of the setup, "Choose the server software": one live courtyard with the software on seven pedestals, and a white panel on the right.
    Everything here is for step 2 only: body.on-sw is set while it is shown, and the other steps keep setup.css.
    If the scenes cannot load at all (body.ev-off), the plain cards come back. The logo and the title come from event.css. */
 .sw-stage, .sw-panel { display: none; }
 body.on-sw:not(.ev-off) .sw-plain, body.on-sw:not(.ev-off) #kinds { display: none; }
 body.on-sw:not(.ev-off) :is(.sw-stage, .sw-panel) { display: block; }
 
-body.on-sw:not(.ev-off) main { position: relative; max-width: none; padding: 0; height: 100vh; overflow: hidden; background: var(--ink); color: #fff; }
+body.on-sw:not(.ev-off) main { position: relative; max-width: none; padding: 0; height: 100vh; overflow: hidden; background: #fff; color: var(--ink); }
 body.on-sw:not(.ev-off) form { height: 100%; padding: 0; overflow: hidden; }
 body.on-sw:not(.ev-off) #software { position: absolute; inset: 0; }
-.sw-stage { position: absolute; top: 0; bottom: 0; left: 0; right: 30rem; overflow: hidden; background: var(--ink); color: #fff; }
+.sw-stage { position: absolute; top: 0; bottom: 0; left: 0; right: 30rem; overflow: hidden; background: var(--mist); color: var(--ink); }
 
-#software .sw-title { position: absolute; z-index: 3; top: 0; left: 0; right: 0; margin: 0; padding: 1.4rem 1rem 2.6rem; display: flex; justify-content: center; align-items: center; gap: .45em; font-size: clamp(1.8rem, 2.9vw, 3.3rem); line-height: 1.1; letter-spacing: -.03em; text-align: center; pointer-events: none; text-shadow: 0 3px 0 #0007; background: linear-gradient(#0007, #0000); }
+#software .sw-title { position: absolute; z-index: 3; color: #fff; top: 0; left: 0; right: 0; margin: 0; padding: 1.4rem 1rem 2.6rem; display: flex; justify-content: center; align-items: center; gap: .45em; font-size: clamp(1.8rem, 2.9vw, 3.3rem); line-height: 1.1; letter-spacing: -.03em; text-align: center; pointer-events: none; text-shadow: 0 3px 0 #0007; background: linear-gradient(#0007, #0000); }
 .sw-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 2rem; text-align: center; }
 .live .sw-wait { display: none; }
 
 /* the seven names, each laid over its pedestal */
 .sw-tags { position: absolute; inset: 0; z-index: 2; }
 :is(.flat, .failed) .sw-tags { inset: auto 1rem 6rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
-.sw-tag { position: absolute; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; font: inherit; cursor: pointer; }
+.sw-tag { position: absolute; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 #software .sw-tag:is(:hover, :focus, :active):enabled { background: none; } /* panel.css tints every hovered button */
 :is(.flat, .failed) .sw-tag { position: static; }
-.sw-tag span { --dx: 0px; position: absolute; left: 50%; bottom: -2.4rem; transform: translateX(calc(-50% + var(--dx))); white-space: nowrap; padding: .3rem .85rem; border-radius: 8px; background: #000b; border: 2px solid #fff3; font-weight: 600; font-size: 1.05rem; transition: background-color .15s, border-color .15s, transform .2s; }
+.sw-tag span { --dx: 0px; position: absolute; left: 50%; bottom: -2.4rem; transform: translateX(calc(-50% + var(--dx))); white-space: nowrap; padding: .3rem .85rem; border-radius: 8px; background: #fffffff2; border: 2px solid #0b1f1526; box-shadow: 0 3px 10px #0005; font-weight: 600; font-size: 1.05rem; transition: background-color .15s, border-color .15s, transform .2s; }
 :is(.flat, .failed) .sw-tag span { position: static; display: block; transform: none; }
-.sw-tag:hover span, .sw-tag:focus-visible span { border-color: #fff; transform: translateX(calc(-50% + var(--dx))) translateY(-.2rem); }
-.sw-tag.on span { background: var(--leaf); border-color: var(--light); }
+.sw-tag:hover span, .sw-tag:focus-visible span { border-color: var(--ink); transform: translateX(calc(-50% + var(--dx))) translateY(-.2rem); }
+.sw-tag.on span { background: var(--leaf); border-color: var(--light); color: #fff; }
 .sw-tag:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; }
 
-/* the black panel: what the software is, and the version */
-.sw-panel { position: absolute; top: 0; bottom: 0; right: 0; width: 30rem; padding: 2rem 2.2rem 6.5rem; background: #000; color: #fff; overflow: auto; }
+/* the white panel: what the software is, and the version */
+.sw-panel { position: absolute; top: 0; bottom: 0; right: 0; width: 30rem; padding: 2rem 2.2rem 6.5rem; background: #fff; color: var(--ink); overflow: auto; border-left: 1px solid var(--line); }
 .sw-panel, .sw-about { flex-direction: column; gap: .9rem; }
 .sw-about { display: flex; }
 body.on-sw:not(.ev-off) .sw-panel { display: flex; }
 .sw-about p { margin: 0; }
-.sw-kicker { color: #a9beb2; font-size: .95rem; }
+.sw-kicker { color: var(--soft); font-size: .95rem; }
 .sw-panel h2 { margin: 0; font-size: 2.6rem; line-height: 1.05; letter-spacing: -.03em; }
-.sw-line { color: var(--light); font-weight: 600; font-size: 1.15rem; line-height: 1.4; }
+.sw-line { color: var(--leaf); font-weight: 600; font-size: 1.15rem; line-height: 1.4; }
 .sw-panel dl { margin: 0; }
-.sw-panel dl div { display: grid; grid-template-columns: 5.5rem 1fr; padding: .45rem 0; border-top: 1px solid #ffffff26; }
-.sw-panel dt { color: #a9beb2; }
+.sw-panel dl div { display: grid; grid-template-columns: 5.5rem 1fr; padding: .45rem 0; border-top: 1px solid var(--line); }
+.sw-panel dt { color: var(--soft); }
 .sw-panel dd { margin: 0; font-weight: 600; }
 .sw-panel label { display: grid; gap: .35rem; margin: .3rem 0 0; font-weight: 600; }
 .sw-panel label[hidden] { display: none; }
-.sw-panel :is(select, input) { width: 100%; color: var(--ink); caret-color: var(--leaf); } /* they take the panel's white text otherwise */
+.sw-panel :is(select, input) { width: 100%; color: var(--ink); caret-color: var(--leaf); } /* the panel's dark text, kept for the fields too */
 .sw-panel input::placeholder { color: #6f877b; }
-.sw-panel .tell { margin: 0; color: #dfe9e3; min-height: 3em; }
-.sw-panel .tell.warn { color: #ffcf7a; font-weight: 600; }
+.sw-panel .tell { margin: 0; color: var(--soft); min-height: 3em; }
+.sw-panel .tell.warn { color: var(--amber); font-weight: 600; }
 
 /* Back on the scene, Next at the foot of the panel, both green */
 body.on-sw:not(.ev-off) .steps { position: absolute; z-index: 4; left: 1.4rem; right: 2.2rem; bottom: 1.4rem; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; }
@@ -73,9 +73,9 @@ body.on-sw:not(.ev-off) .legal { position: absolute; z-index: 3; left: 12rem; ri
   .sw-tags { inset: auto .6rem .7rem; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; } /* seven names over the pedestals are too tight */
   .sw-tag { position: static; width: auto !important; height: auto !important; }
   .sw-tag span, .sw-tag:hover span, .sw-tag:focus-visible span { position: static; display: block; transform: none; font-size: .85rem; padding: .3rem .6rem; border-width: 1.5px; }
-  .sw-panel { position: static; width: auto; padding: 1.4rem 1.1rem 1.4rem; } .sw-panel h2 { font-size: 2rem; }
-  body.on-sw:not(.ev-off) .steps { position: sticky; left: auto; right: auto; bottom: 0; padding: .8rem 1rem; background: var(--ink); border-top: 1px solid #ffffff1f; pointer-events: auto; }
+  .sw-panel { position: static; width: auto; padding: 1.4rem 1.1rem 1.4rem; border-left: 0; } .sw-panel h2 { font-size: 2rem; }
+  body.on-sw:not(.ev-off) .steps { position: sticky; left: auto; right: auto; bottom: 0; padding: .8rem 1rem; background: #fff; border-top: 1px solid var(--line); pointer-events: auto; }
   body.on-sw:not(.ev-off) .steps button, body.on-sw:not(.ev-off) #next { width: auto; padding: .5rem 1.6rem; }
-  body.on-sw:not(.ev-off) .legal { position: static; padding: 0 1rem 1rem; font-size: .8rem; text-align: center; }
+  body.on-sw:not(.ev-off) .legal { position: static; padding: 0 1rem 1rem; font-size: .8rem; text-align: center; color: var(--soft); text-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sw-stage *, .sw-tag span { transition: none !important; } }
